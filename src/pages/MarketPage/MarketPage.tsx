@@ -11,17 +11,10 @@ import {
   FaTimes,
   FaTractor,
 } from "react-icons/fa";
-import type {
-  MarketCategory,
-  MarketItem,
-  PortalPage,
-  VillageFilterValue,
-  VillageSlug,
-} from "../../types/portal";
+import type { MarketCategory, MarketItem, VillageSlug } from "../../types/portal";
 import {
   CATEGORY_IMAGES,
   IMAGES,
-  MARKET_ITEMS,
   VILLAGES,
   todayString,
 } from "../../data/mockPortalData";
@@ -29,15 +22,9 @@ import { MarketCard } from "../../components/MarketCard/MarketCard";
 import { MarketDetail } from "../../components/MarketDetail/MarketDetail";
 import { PageHeader } from "../../components/PageHeader/PageHeader";
 import { VillageFilter } from "../../components/VillageFilter/VillageFilter";
+import { usePortal } from "../../store/portalContext";
+import { Reveal } from "../../components/Reveal/Reveal";
 import styles from "./MarketPage.module.css";
-
-interface MarketPageProps {
-  selectedVillage: VillageFilterValue;
-  onSelectVillage: (village: VillageFilterValue) => void;
-  onSelectPage: (page: PortalPage) => void;
-  isFormOpen: boolean;
-  onFormOpenChange: (open: boolean) => void;
-}
 
 const CATEGORIES: MarketCategory[] = [
   "Мал-жандык",
@@ -57,14 +44,15 @@ const CATEGORY_ICONS: Record<MarketCategory, IconType> = {
 
 const PHONE_PATTERN = /^996\d{9}$/;
 
-export function MarketPage({
-  selectedVillage,
-  onSelectVillage,
-  onSelectPage,
-  isFormOpen,
-  onFormOpenChange,
-}: MarketPageProps) {
-  const [items, setItems] = useState<MarketItem[]>(MARKET_ITEMS);
+export function MarketPage() {
+  const {
+    market: items,
+    addMarketItem,
+    toggleFavorite,
+    selectedVillage,
+    setSelectedVillage: onSelectVillage,
+  } = usePortal();
+  const [isFormOpen, onFormOpenChange] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<MarketCategory | "all">("all");
   const [justPosted, setJustPosted] = useState(false);
@@ -107,11 +95,7 @@ export function MarketPage({
     return counts;
   }, [items, selectedVillage]);
 
-  const handleToggleFavorite = (id: string) => {
-    setItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, isFavorite: !item.isFavorite } : item))
-    );
-  };
+  const handleToggleFavorite = toggleFavorite;
 
   const resetForm = () => {
     setNewTitle("");
@@ -145,7 +129,7 @@ export function MarketPage({
       isFavorite: false,
     };
 
-    setItems((prev) => [created, ...prev]);
+    addMarketItem(created);
     setSelectedCategory("all");
     setSearchQuery("");
     onSelectVillage("all");
@@ -166,7 +150,6 @@ export function MarketPage({
         title="Айыл базар"
         intro="Мал, түшүм, техника, үй-жай жана жумуш. Сатуучуга түз чалып же WhatsApp'ка жазып сүйлөшөсүз."
         image={IMAGES.bazaar}
-        onGoHome={onSelectPage}
       >
         <div className={styles.headerActions}>
           <label className={styles.searchBox}>
@@ -356,7 +339,11 @@ export function MarketPage({
                 </div>
               </div>
             ) : (
-              <div className={styles.grid}>
+              <Reveal
+                stagger
+                key={`${selectedCategory}-${selectedVillage}`}
+                className={styles.grid}
+              >
                 {filteredItems.map((item) => (
                   <MarketCard
                     key={item.id}
@@ -365,7 +352,7 @@ export function MarketPage({
                     onToggleFavorite={handleToggleFavorite}
                   />
                 ))}
-              </div>
+              </Reveal>
             )}
           </section>
         </div>

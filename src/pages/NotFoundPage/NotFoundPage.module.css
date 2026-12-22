@@ -1,0 +1,38 @@
+.box {
+  padding-top: 96px;
+  padding-bottom: 40px;
+  text-align: center;
+}
+
+.code {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 700;
+  color: var(--apricot);
+  line-height: 1;
+}
+
+.box h1 {
+  font-size: 28px;
+}
+
+.box p:not(.code) {
+  color: var(--stone);
+  margin: 12px auto 28px;
+  max-width: 40ch;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: var(--juniper);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--juniper-deep);
+}

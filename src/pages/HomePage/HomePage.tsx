@@ -1,12 +1,10 @@
 import { useState } from "react";
-import type { MarketItem, NewsItem, PortalPage } from "../../types/portal";
+import type { MarketItem, NewsItem } from "../../types/portal";
 import Kan from "../../assets/images/kan.png";
-import {
-  ALL_NEWS,
-  LATEST_NEWS,
-  MARKET_ITEMS,
-  USEFUL_CONTACTS,
-} from "../../data/mockPortalData";
+import { USEFUL_CONTACTS } from "../../data/mockPortalData";
+import { usePortal } from "../../store/portalContext";
+import { usePageNav } from "../../appRouter/usePageNav";
+import { Reveal } from "../../components/Reveal/Reveal";
 import { HeroBanner } from "../../components/HeroBanner/HeroBanner";
 import { CategoryBar } from "../../components/CategoryBar/CategoryBar";
 import { NewsCard } from "../../components/NewsCard/NewsCard";
@@ -16,12 +14,10 @@ import { NewsDetail } from "../../components/NewsDetail/NewsDetail";
 import { MarketDetail } from "../../components/MarketDetail/MarketDetail";
 import styles from "./HomePage.module.css";
 
-interface HomePageProps {
-  onSelectPage: (page: PortalPage) => void;
-}
-
-export function HomePage({ onSelectPage }: HomePageProps) {
-  const latestAnnouncement = ALL_NEWS.find((n) => n.category === "Жарыялар");
+export function HomePage() {
+  const { news, market } = usePortal();
+  const onSelectPage = usePageNav();
+  const latestAnnouncement = news.find((n) => n.category === "Жарыялар");
   const [openNews, setOpenNews] = useState<NewsItem | null>(null);
   const [openItem, setOpenItem] = useState<MarketItem | null>(null);
 
@@ -49,17 +45,19 @@ export function HomePage({ onSelectPage }: HomePageProps) {
               Бардык жаңылыктар
             </button>
           </div>
-          <div className={styles.newsList}>
-            {LATEST_NEWS.map((item) => (
+          <Reveal stagger className={styles.newsList}>
+            {news.slice(0, 3).map((item) => (
               <NewsCard key={item.id} item={item} layout="row" onOpen={setOpenNews} />
             ))}
-          </div>
+          </Reveal>
         </section>
 
-        <UsefulContacts
-          contacts={USEFUL_CONTACTS.slice(0, 3)}
-          onAllContactsClick={() => onSelectPage("contacts")}
-        />
+        <Reveal>
+          <UsefulContacts
+            contacts={USEFUL_CONTACTS.slice(0, 3)}
+            onAllContactsClick={() => onSelectPage("contacts")}
+          />
+        </Reveal>
       </div>
 
       <section className={`wrap ${styles.market}`} aria-labelledby="market-title">
@@ -78,11 +76,11 @@ export function HomePage({ onSelectPage }: HomePageProps) {
             Базарга өтүү
           </button>
         </div>
-        <div className={styles.marketGrid}>
-          {MARKET_ITEMS.slice(0, 4).map((item) => (
+        <Reveal stagger className={styles.marketGrid}>
+          {market.slice(0, 4).map((item) => (
             <MarketCard key={item.id} item={item} onOpen={setOpenItem} />
           ))}
-        </div>
+        </Reveal>
       </section>
 
       {openNews && <NewsDetail item={openNews} onClose={() => setOpenNews(null)} />}

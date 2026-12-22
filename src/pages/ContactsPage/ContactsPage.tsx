@@ -1,22 +1,16 @@
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
-import type { PortalPage } from "../../types/portal";
 import { IMAGES, USEFUL_CONTACTS, VILLAGE_LABELS } from "../../data/mockPortalData";
 import { PageHeader } from "../../components/PageHeader/PageHeader";
 import { ContactIcon } from "../../components/ContactIcon/ContactIcon";
 import styles from "./ContactsPage.module.css";
 
-interface ContactsPageProps {
-  onSelectPage: (page: PortalPage) => void;
-}
-
-export function ContactsPage({ onSelectPage }: ContactsPageProps) {
+export function ContactsPage() {
   return (
     <div>
       <PageHeader
         title="Байланыштар"
         intro="Айыл өкмөтү, мектеп, медицина жана суу маселелери боюнча кимге чалуу керек."
         image={IMAGES.office}
-        onGoHome={onSelectPage}
       />
 
       <div className="wrap">

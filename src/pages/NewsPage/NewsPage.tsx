@@ -1,23 +1,14 @@
 import { useMemo, useState } from "react";
 import { FaArrowLeft, FaArrowRight, FaSearch } from "react-icons/fa";
-import type {
-  NewsCategory,
-  NewsItem,
-  PortalPage,
-  VillageFilterValue,
-} from "../../types/portal";
-import { ALL_NEWS, IMAGES } from "../../data/mockPortalData";
+import type { NewsCategory, NewsItem } from "../../types/portal";
+import { IMAGES } from "../../data/mockPortalData";
+import { usePortal } from "../../store/portalContext";
 import { PageHeader } from "../../components/PageHeader/PageHeader";
 import { VillageFilter } from "../../components/VillageFilter/VillageFilter";
 import { NewsCard } from "../../components/NewsCard/NewsCard";
 import { NewsDetail } from "../../components/NewsDetail/NewsDetail";
+import { Reveal } from "../../components/Reveal/Reveal";
 import styles from "./NewsPage.module.css";
-
-interface NewsPageProps {
-  selectedVillage: VillageFilterValue;
-  onSelectVillage: (village: VillageFilterValue) => void;
-  onSelectPage: (page: PortalPage) => void;
-}
 
 const CATEGORIES: (NewsCategory | "all")[] = [
   "all",
@@ -28,11 +19,8 @@ const CATEGORIES: (NewsCategory | "all")[] = [
 
 const ITEMS_PER_PAGE = 6;
 
-export function NewsPage({
-  selectedVillage,
-  onSelectVillage,
-  onSelectPage,
-}: NewsPageProps) {
+export function NewsPage() {
+  const { news, selectedVillage, setSelectedVillage: onSelectVillage } = usePortal();
   const [activeCategory, setActiveCategory] = useState<NewsCategory | "all">("all");
   const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -40,7 +28,7 @@ export function NewsPage({
 
   const filteredNews = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return ALL_NEWS.filter((item) => {
+    return news.filter((item) => {
       const matchesCategory =
         activeCategory === "all" || item.category === activeCategory;
       const matchesVillage =
@@ -51,7 +39,7 @@ export function NewsPage({
         item.excerpt.toLowerCase().includes(query);
       return matchesCategory && matchesVillage && matchesSearch;
     });
-  }, [activeCategory, selectedVillage, search]);
+  }, [news, activeCategory, selectedVillage, search]);
 
   const totalPages = Math.max(1, Math.ceil(filteredNews.length / ITEMS_PER_PAGE));
   const page = Math.min(currentPage, totalPages);
@@ -76,7 +64,6 @@ export function NewsPage({
         title="Жаңылыктар"
         intro="Айыл өкмөтүнүн жарыялары, жамааттын иш-чаралары жана үч айылдын күнүмдүк кабарлары."
         image={IMAGES.street}
-        onGoHome={onSelectPage}
       />
 
       <div className="wrap">
@@ -128,11 +115,15 @@ export function NewsPage({
         </div>
 
         {currentNews.length > 0 ? (
-          <div className={styles.grid}>
+          <Reveal
+            stagger
+            key={`${activeCategory}-${selectedVillage}-${page}`}
+            className={styles.grid}
+          >
             {currentNews.map((item) => (
               <NewsCard key={item.id} item={item} onOpen={setOpenNews} />
             ))}
-          </div>
+          </Reveal>
         ) : (
           <div className={styles.empty}>
             <h2>Бул тандоо боюнча кабар жок</h2>

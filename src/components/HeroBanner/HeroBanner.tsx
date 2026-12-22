@@ -21,10 +21,12 @@ export function HeroBanner({
 }: HeroBannerProps) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <div
-        className={styles.photo}
-        style={{ backgroundImage: `url(${image})` }}
-      >
+      <div className={styles.photo}>
+        <div
+          className={styles.zoom}
+          style={{ backgroundImage: `url(${image})` }}
+          aria-hidden="true"
+        />
         <div className={`wrap ${styles.inner}`}>
           <div className={styles.copy}>
             <p className={styles.place}>

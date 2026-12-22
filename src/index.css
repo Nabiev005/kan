@@ -164,11 +164,7 @@ a {
 }
 
 .app-footer-link {
-  background: none;
-  border: none;
-  padding: 0;
   color: #d5e4da;
-  text-align: left;
 }
 
 .app-footer-link:hover {
@@ -211,5 +207,17 @@ a {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Бет алмашканда акырын чыгуу */
+.page-enter {
+  animation: pageIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }

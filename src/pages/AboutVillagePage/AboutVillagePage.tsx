@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FaHome, FaMountain, FaUsers } from "react-icons/fa";
-import type { PortalPage, VillageFilterValue } from "../../types/portal";
+import { usePortal } from "../../store/portalContext";
 import {
   VILLAGES,
   VILLAGE_GALLERY,
@@ -21,12 +21,6 @@ type AboutTab =
   | "landmarks"
   | "gallery";
 
-interface AboutVillagePageProps {
-  selectedVillage: VillageFilterValue;
-  onSelectVillage: (village: VillageFilterValue) => void;
-  onSelectPage: (page: PortalPage) => void;
-}
-
 const TABS: { id: AboutTab; label: string }[] = [
   { id: "history", label: "Тарыхы" },
   { id: "geography", label: "Географиясы" },
@@ -35,11 +29,8 @@ const TABS: { id: AboutTab; label: string }[] = [
   { id: "gallery", label: "Галерея" },
 ];
 
-export function AboutVillagePage({
-  selectedVillage,
-  onSelectVillage,
-  onSelectPage,
-}: AboutVillagePageProps) {
+export function AboutVillagePage() {
+  const { selectedVillage, setSelectedVillage: onSelectVillage } = usePortal();
   const [activeTab, setActiveTab] = useState<AboutTab>("history");
 
   const activeVillageInfo =
@@ -166,7 +157,6 @@ export function AboutVillagePage({
             : activeVillageInfo.description
         }
         image={VILLAGE_GALLERY[0].image}
-        onGoHome={onSelectPage}
       />
 
       <div className={styles.container}>
@@ -190,7 +180,11 @@ export function AboutVillagePage({
         </div>
 
         <div className={styles.mainGrid}>
-          <div className={styles.contentCol}>{renderTabContent()}</div>
+          <div className={styles.contentCol}>
+            <div key={`${activeTab}-${selectedVillage}`} className={styles.tabPanel}>
+              {renderTabContent()}
+            </div>
+          </div>
 
           <aside className={styles.sideCol} aria-label="Айылдын көрсөткүчтөрү">
             <div className={styles.statsCard}>

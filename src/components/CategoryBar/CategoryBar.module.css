@@ -104,3 +104,14 @@
     font-size: 13px;
   }
 }
+
+.icon {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.item:hover .icon {
+  transform: translateY(-3px) rotate(-6deg);
+  background: var(--juniper);
+  color: var(--apricot);
+}

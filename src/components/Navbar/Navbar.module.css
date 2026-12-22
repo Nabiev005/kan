@@ -4,6 +4,11 @@
   z-index: 40;
   background: var(--white);
   border-bottom: 1px solid var(--line);
+  transition: box-shadow 0.25s ease;
+}
+
+.scrolled {
+  box-shadow: 0 6px 20px rgba(20, 52, 38, 0.08);
 }
 
 .inner {
@@ -147,17 +152,20 @@
   align-items: center;
   gap: 8px;
   margin-left: 10px;
-  padding: 10px 16px;
+  padding: 9px 16px;
   border-radius: 999px;
-  border: none;
-  background: var(--apricot);
-  color: var(--juniper-deep);
+  border: 1.5px solid var(--juniper);
+  background: transparent;
+  color: var(--juniper);
   font-weight: 700;
   font-size: 15px;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .postBtn:hover {
-  background: #f0b354;
+  background: var(--juniper);
+  color: var(--white);
 }
 
 .scrim {
@@ -188,6 +196,7 @@
     inset: 68px 0 0 0;
     background: rgba(15, 30, 22, 0.45);
     z-index: 1;
+    animation: scrimIn 0.2s ease-out;
   }
 
   .nav {
@@ -211,6 +220,7 @@
 
   .navOpen {
     display: flex;
+    animation: menuIn 0.24s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   .navLink {
@@ -238,5 +248,29 @@
   .postBtn {
     margin: 10px 0 0;
     justify-content: center;
+  }
+}
+
+.dropdownMenu {
+  animation: dropIn 0.16s ease-out;
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes scrimIn {
+  from {
+    opacity: 0;
   }
 }

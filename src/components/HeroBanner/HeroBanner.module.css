@@ -183,3 +183,76 @@
     padding: 16px;
   }
 }
+
+/* Анимация: сүрөт акырын жакындайт, текст кезек менен чыгат */
+.hero {
+  overflow: hidden;
+}
+
+.photo {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.zoom {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center 30%;
+  animation: heroZoom 14s ease-out both;
+}
+
+.place,
+.title,
+.subtitle,
+.ctaRow {
+  animation: heroRise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.title { animation-delay: 0.1s; }
+.subtitle { animation-delay: 0.22s; }
+.ctaRow { animation-delay: 0.34s; }
+
+.notice {
+  animation: noticeIn 0.7s 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.notice:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+}
+
+.ctaPrimary,
+.ctaGhost {
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.ctaPrimary:hover,
+.ctaGhost:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@keyframes noticeIn {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}

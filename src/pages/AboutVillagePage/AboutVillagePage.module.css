@@ -238,3 +238,14 @@
     border-radius: var(--r-panel);
   }
 }
+
+.tabPanel {
+  animation: tabIn 0.35s ease-out;
+}
+
+@keyframes tabIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

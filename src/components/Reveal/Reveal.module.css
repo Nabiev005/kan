@@ -1,0 +1,39 @@
+/* Бөлүм экранга киргенде акырын чыгат. Анимация колдонулат, transition эмес,
+   ошондо карточкалардын hover эффекттери менен кагылышпайт. */
+.block,
+.stagger > * {
+  opacity: 0;
+}
+
+.block.visible {
+  animation: revealIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.stagger.visible > * {
+  animation: revealIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.stagger.visible > :nth-child(2) { animation-delay: 0.08s; }
+.stagger.visible > :nth-child(3) { animation-delay: 0.16s; }
+.stagger.visible > :nth-child(4) { animation-delay: 0.24s; }
+.stagger.visible > :nth-child(5) { animation-delay: 0.32s; }
+.stagger.visible > :nth-child(6) { animation-delay: 0.4s; }
+.stagger.visible > :nth-child(n + 7) { animation-delay: 0.46s; }
+
+@keyframes revealIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block,
+  .stagger > * {
+    opacity: 1;
+  }
+}

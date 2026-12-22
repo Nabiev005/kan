@@ -1,21 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { FaBars, FaChevronDown, FaPlus, FaTimes } from "react-icons/fa";
-import type {
-  PortalPage,
-  VillageFilterValue,
-  VillageSlug,
-} from "../../types/portal";
+import { Link, useLocation } from "react-router-dom";
+import { FaBars, FaChevronDown, FaTimes, FaUserShield } from "react-icons/fa";
+import type { PortalPage, VillageSlug } from "../../types/portal";
 import { VILLAGES } from "../../data/mockPortalData";
+import { PAGE_PATHS, PATHS } from "../../appRouter/paths";
+import { usePageNav } from "../../appRouter/usePageNav";
+import { usePortal } from "../../store/portalContext";
 import styles from "./Navbar.module.css";
 import Logo from "../../assets/images/logo.png";
-
-interface NavbarProps {
-  activePage: PortalPage;
-  selectedVillage: VillageFilterValue;
-  onSelectPage: (page: PortalPage) => void;
-  onSelectVillage: (village: VillageFilterValue) => void;
-  onPostAd: () => void;
-}
 
 const LINKS: { page: PortalPage; label: string }[] = [
   { page: "home", label: "Башкы бет" },
@@ -24,16 +16,29 @@ const LINKS: { page: PortalPage; label: string }[] = [
   { page: "contacts", label: "Байланыштар" },
 ];
 
-export function Navbar({
-  activePage,
-  selectedVillage,
-  onSelectPage,
-  onSelectVillage,
-  onPostAd,
-}: NavbarProps) {
+function pageFromPath(pathname: string): PortalPage {
+  const entry = (Object.entries(PAGE_PATHS) as [PortalPage, string][]).find(
+    ([page, path]) => page !== "home" && pathname.startsWith(path)
+  );
+  return entry ? entry[0] : "home";
+}
+
+export function Navbar() {
+  const { pathname } = useLocation();
+  const activePage = pageFromPath(pathname);
+  const onSelectPage = usePageNav();
+  const { selectedVillage, setSelectedVillage: onSelectVillage, isAdmin } = usePortal();
   const [villagesOpen, setVillagesOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!villagesOpen) return;
@@ -67,7 +72,7 @@ export function Navbar({
   };
 
   return (
-    <header className={styles.navbar}>
+    <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
       <div className={`wrap ${styles.inner}`}>
         <button
           type="button"
@@ -161,18 +166,17 @@ export function Navbar({
             </button>
           ))}
 
-          <button
-            type="button"
+          <Link
+            to={isAdmin ? PATHS.admin : PATHS.adminLogin}
             className={styles.postBtn}
             onClick={() => {
-              onPostAd();
               setMenuOpen(false);
               setVillagesOpen(false);
             }}
           >
-            <FaPlus aria-hidden="true" />
-            <span>Жарнама берүү</span>
-          </button>
+            <FaUserShield aria-hidden="true" />
+            <span>{isAdmin ? "Башкаруу" : "Кирүү"}</span>
+          </Link>
         </nav>
       </div>
     </header>
