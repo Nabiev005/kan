@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FaChevronDown, FaMountain, FaSearch } from "react-icons/fa";
 import type { PortalPage, VillageSlug } from "../../types/portal";
 import { VILLAGES } from "../../data/mockPortalData";
 import styles from "./Navbar.module.css";
@@ -32,9 +33,7 @@ export function Navbar({
             setVillagesOpen(false);
           }}
         >
-          <span className={styles.logoMark} aria-hidden="true">
-            ⛰️
-          </span>
+          <FaMountain className={styles.logoMark} aria-hidden="true" />
           <span className={styles.brandText}>
             <span className={styles.brandTitle}>Кан айылы</span>
             <span className={styles.brandSubtitle}>Smart Village</span>
@@ -56,7 +55,8 @@ export function Navbar({
               className={`${styles.navLink} ${activePage === "about" ? styles.active : ""}`}
               onClick={() => setVillagesOpen((prev) => !prev)}
             >
-              О селе / Айылдар ▾
+              <span>О селе / Айылдар</span>
+              <FaChevronDown className={styles.caretIcon} aria-hidden="true" />
             </button>
             {villagesOpen && (
               <div className={styles.dropdownMenu}>
@@ -154,7 +154,7 @@ export function Navbar({
             aria-label="Издөө"
             onClick={onSearchClick}
           >
-            🔍
+            <FaSearch aria-hidden="true" />
           </button>
         </div>
       </div>

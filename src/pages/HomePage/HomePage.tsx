@@ -1,6 +1,37 @@
+import type { IconType } from "react-icons";
+import {
+  FaArrowRight,
+  FaBuilding,
+  FaCalendarAlt,
+  FaGraduationCap,
+  FaHospital,
+  FaMountain,
+  FaNewspaper,
+  FaSchool,
+  FaShoppingCart,
+} from "react-icons/fa";
 import styles from "./HomePage.module.css";
 
-const news = [
+interface NewsPreview {
+  id: number;
+  title: string;
+  date: string;
+  image: string;
+}
+
+interface ContactPreview {
+  id: number;
+  Icon: IconType;
+  title: string;
+  phone: string;
+}
+
+interface CategoryPreview {
+  Icon: IconType;
+  title: string;
+}
+
+const news: NewsPreview[] = [
   {
     id: 1,
     title: "Кан айылында жаңы спорттук аянтча ачылды",
@@ -21,33 +52,33 @@ const news = [
   },
 ];
 
-const contacts = [
+const contacts: ContactPreview[] = [
   {
     id: 1,
-    icon: "🏛️",
+    Icon: FaBuilding,
     title: "Айыл өкмөтү",
     phone: "+996 700 123 456",
   },
   {
     id: 2,
-    icon: "🏫",
+    Icon: FaSchool,
     title: "Мектеп",
     phone: "+996 312 123 789",
   },
   {
     id: 3,
-    icon: "🏥",
+    Icon: FaHospital,
     title: "Оорукана",
     phone: "+996 555 987 654",
   },
 ];
 
-const categories = [
-  { icon: "📰", title: "Жаңылыктар" },
-  { icon: "🛒", title: "Айыл базар" },
-  { icon: "🎓", title: "Билим берүү" },
-  { icon: "🏥", title: "Саламаттык" },
-  { icon: "🏔️", title: "Туризм" },
+const categories: CategoryPreview[] = [
+  { Icon: FaNewspaper, title: "Жаңылыктар" },
+  { Icon: FaShoppingCart, title: "Айыл базар" },
+  { Icon: FaGraduationCap, title: "Билим берүү" },
+  { Icon: FaHospital, title: "Саламаттык" },
+  { Icon: FaMountain, title: "Туризм" },
 ];
 
 export const HomePage = () => {
@@ -60,16 +91,19 @@ export const HomePage = () => {
 
           <p>Жашоо, өнүгүү, келечек — биздин айылда.</p>
 
-          <button>Айыл тууралуу билүү →</button>
+          <button type="button">
+            <span>Айыл тууралуу билүү</span>
+            <FaArrowRight aria-hidden="true" />
+          </button>
         </div>
       </section>
 
       {/* CATEGORY BAR */}
       <section className={styles.categoryBar}>
-        {categories.map((category) => (
-          <div className={styles.categoryItem} key={category.title}>
-            <span>{category.icon}</span>
-            <h3>{category.title}</h3>
+        {categories.map(({ Icon, title }) => (
+          <div className={styles.categoryItem} key={title}>
+            <Icon aria-hidden="true" />
+            <h3>{title}</h3>
           </div>
         ))}
       </section>
@@ -80,7 +114,10 @@ export const HomePage = () => {
         <section className={styles.latestNews}>
           <div className={styles.sectionHeader}>
             <h2>Акыркы жаңылыктар</h2>
-            <a href="/news">Баарын көрүү →</a>
+            <a href="/news">
+              <span>Баарын көрүү</span>
+              <FaArrowRight aria-hidden="true" />
+            </a>
           </div>
 
           <div className={styles.newsList}>
@@ -90,7 +127,10 @@ export const HomePage = () => {
 
                 <div>
                   <h3>{item.title}</h3>
-                  <span>📅 {item.date}</span>
+                  <span>
+                    <FaCalendarAlt aria-hidden="true" />
+                    <span>{item.date}</span>
+                  </span>
                   <p>
                     Айылдагы акыркы жаңылыктар жана маанилүү окуялар тууралуу
                     маалымат.
@@ -105,18 +145,21 @@ export const HomePage = () => {
         <aside className={styles.usefulContacts}>
           <h2>Пайдалуу байланыштар</h2>
 
-          {contacts.map((contact) => (
-            <div className={styles.contactItem} key={contact.id}>
-              <span>{contact.icon}</span>
+          {contacts.map(({ id, Icon, title, phone }) => (
+            <div className={styles.contactItem} key={id}>
+              <Icon aria-hidden="true" />
 
               <div>
-                <h3>{contact.title}</h3>
-                <p>{contact.phone}</p>
+                <h3>{title}</h3>
+                <p>{phone}</p>
               </div>
             </div>
           ))}
 
-          <button>Бардык байланыштар →</button>
+          <button type="button">
+            <span>Бардык байланыштар</span>
+            <FaArrowRight aria-hidden="true" />
+          </button>
         </aside>
       </main>
     </div>

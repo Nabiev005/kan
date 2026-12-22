@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FaArrowLeft, FaArrowRight, FaSearch } from "react-icons/fa";
 import styles from "./NewsPage.module.css";
 
 interface NewsItem {
@@ -117,6 +118,7 @@ export const NewsPage = () => {
           {categories.map((category) => (
             <button
               key={category}
+              type="button"
               className={
                 activeCategory === category
                   ? styles.activeCategory
@@ -146,7 +148,9 @@ export const NewsPage = () => {
               }}
             />
 
-            <button>⌕</button>
+            <button type="button" aria-label="Издөө">
+              <FaSearch aria-hidden="true" />
+            </button>
           </div>
 
           {/* NEWS CARDS */}
@@ -166,7 +170,10 @@ export const NewsPage = () => {
 
                   <p>{item.description}</p>
 
-                  <a href={`/news/${item.id}`}>Толук маалымат →</a>
+                  <a href={`/news/${item.id}`}>
+                    <span>Толук маалымат</span>
+                    <FaArrowRight aria-hidden="true" />
+                  </a>
                 </div>
               </article>
             ))}
@@ -184,15 +191,18 @@ export const NewsPage = () => {
           {totalPages > 1 && (
             <div className={styles.pagination}>
               <button
+                type="button"
+                aria-label="Мурунку бет"
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage(currentPage - 1)}
               >
-                ←
+                <FaArrowLeft aria-hidden="true" />
               </button>
 
               {Array.from({ length: totalPages }, (_, index) => index + 1).map(
                 (page) => (
                   <button
+                    type="button"
                     key={page}
                     className={currentPage === page ? styles.activePage : ""}
                     onClick={() => setCurrentPage(page)}
@@ -203,10 +213,12 @@ export const NewsPage = () => {
               )}
 
               <button
+                type="button"
+                aria-label="Кийинки бет"
                 disabled={currentPage === totalPages}
                 onClick={() => setCurrentPage(currentPage + 1)}
               >
-                →
+                <FaArrowRight aria-hidden="true" />
               </button>
             </div>
           )}

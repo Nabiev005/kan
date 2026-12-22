@@ -1,4 +1,16 @@
 import { useMemo, useState } from "react";
+import type { IconType } from "react-icons";
+import {
+  FaAppleAlt,
+  FaBriefcase,
+  FaFolderOpen,
+  FaHorse,
+  FaHome,
+  FaPlus,
+  FaSearch,
+  FaTimes,
+  FaTractor,
+} from "react-icons/fa";
 import type { MarketCategory, MarketItem, VillageSlug } from "../../types/portal";
 import { MARKET_ITEMS, VILLAGES } from "../../data/mockPortalData";
 import { MarketCard } from "../../components/MarketCard/MarketCard";
@@ -17,12 +29,12 @@ const CATEGORIES: MarketCategory[] = [
   "Жумуш жана кызмат",
 ];
 
-const CATEGORY_ICONS: Record<MarketCategory, string> = {
-  "Мал-жандык": "🐄",
-  "Айыл чарба өнүмдөрү": "🍎",
-  Сельхозтехника: "🚜",
-  "Кыймылсыз мүлк": "🏡",
-  "Жумуш жана кызмат": "🛠️",
+const CATEGORY_ICONS: Record<MarketCategory, IconType> = {
+  "Мал-жандык": FaHorse,
+  "Айыл чарба өнүмдөрү": FaAppleAlt,
+  Сельхозтехника: FaTractor,
+  "Кыймылсыз мүлк": FaHome,
+  "Жумуш жана кызмат": FaBriefcase,
 };
 
 const PASTURE_BG =
@@ -120,7 +132,17 @@ export function MarketPage({
               className={styles.addBtn}
               onClick={() => setIsFormOpen((prev) => !prev)}
             >
-              {isFormOpen ? "Жабуу" : "+ Жарнама берүү"}
+              {isFormOpen ? (
+                <>
+                  <FaTimes aria-hidden="true" />
+                  <span>Жабуу</span>
+                </>
+              ) : (
+                <>
+                  <FaPlus aria-hidden="true" />
+                  <span>Жарнама берүү</span>
+                </>
+              )}
             </button>
           </div>
 
@@ -128,9 +150,7 @@ export function MarketPage({
             className={styles.searchBox}
             onSubmit={(e) => e.preventDefault()}
           >
-            <span className={styles.searchIcon} aria-hidden="true">
-              🔍
-            </span>
+            <FaSearch className={styles.searchIcon} aria-hidden="true" />
             <input
               type="text"
               className={styles.searchInput}
@@ -234,22 +254,25 @@ export function MarketPage({
                   className={`${styles.categoryBtn} ${selectedCategory === "all" ? styles.categoryActive : ""}`}
                   onClick={() => setSelectedCategory("all")}
                 >
-                  <span>🗂️</span>
+                  <FaFolderOpen aria-hidden="true" />
                   <span>Бардык категориялар</span>
                 </button>
               </li>
-              {CATEGORIES.map((category) => (
-                <li key={category}>
-                  <button
-                    type="button"
-                    className={`${styles.categoryBtn} ${selectedCategory === category ? styles.categoryActive : ""}`}
-                    onClick={() => setSelectedCategory(category)}
-                  >
-                    <span>{CATEGORY_ICONS[category]}</span>
-                    <span>{category}</span>
-                  </button>
-                </li>
-              ))}
+              {CATEGORIES.map((category) => {
+                const CategoryIcon = CATEGORY_ICONS[category];
+                return (
+                  <li key={category}>
+                    <button
+                      type="button"
+                      className={`${styles.categoryBtn} ${selectedCategory === category ? styles.categoryActive : ""}`}
+                      onClick={() => setSelectedCategory(category)}
+                    >
+                      <CategoryIcon aria-hidden="true" />
+                      <span>{category}</span>
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </aside>
 

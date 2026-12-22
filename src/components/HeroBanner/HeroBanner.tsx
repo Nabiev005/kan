@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FaArrowRight, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import styles from "./HeroBanner.module.css";
 
 interface SlideItem {
@@ -23,14 +24,14 @@ const DEFAULT_SLIDES: SlideItem[] = [
     subtitle: "Жашоо, өнүгүү, келечек — биздин айылда",
     image:
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80",
-    ctaLabel: "Айыл тууралуу →",
+    ctaLabel: "Айыл тууралуу",
   },
   {
     title: "Кан, Сары-Талаа жана Тунук-Суу жамааты",
     subtitle: "Алтын-Бешик аймагынын санариптик маалымат жана базар мейкиндиги",
     image:
       "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1500&q=80",
-    ctaLabel: "Айыл Базарга өтүү →",
+    ctaLabel: "Айыл Базарга өтүү",
   },
 ];
 
@@ -74,7 +75,7 @@ export function HeroBanner({
             aria-label="Мурунку слайд"
             onClick={handlePrev}
           >
-            ‹
+            <FaChevronLeft aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -82,7 +83,7 @@ export function HeroBanner({
             aria-label="Кийинки слайд"
             onClick={handleNext}
           >
-            ›
+            <FaChevronRight aria-hidden="true" />
           </button>
         </>
       )}
@@ -102,7 +103,8 @@ export function HeroBanner({
 
         {!isSubpage && currentSlide.ctaLabel && (
           <button type="button" className={styles.ctaBtn} onClick={onCtaClick}>
-            {currentSlide.ctaLabel}
+            <span>{currentSlide.ctaLabel}</span>
+            <FaArrowRight aria-hidden="true" />
           </button>
         )}
       </div>

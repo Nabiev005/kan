@@ -1,3 +1,4 @@
+import { FaArrowRight, FaPhoneAlt } from "react-icons/fa";
 import type { ContactItem } from "../../types/portal";
 import styles from "./UsefulContacts.module.css";
 
@@ -20,11 +21,14 @@ export function UsefulContacts({
         {contacts.map((item) => (
           <li key={item.id} className={styles.row}>
             <span className={styles.badge} aria-hidden="true">
-              📞
+              <FaPhoneAlt />
             </span>
             <div className={styles.info}>
               <span className={styles.label}>{item.label}</span>
-              <a href={`tel:${item.phone.replace(/\s+/g, "")}`} className={styles.phone}>
+              <a
+                href={`tel:${item.phone.replace(/\s+/g, "")}`}
+                className={styles.phone}
+              >
                 {item.phone}
               </a>
             </div>
@@ -45,7 +49,8 @@ export function UsefulContacts({
         className={styles.allBtn}
         onClick={onAllContactsClick}
       >
-        Бардык контакттар →
+        <span>Бардык контакттар</span>
+        <FaArrowRight aria-hidden="true" />
       </button>
     </aside>
   );

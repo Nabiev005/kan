@@ -1,3 +1,4 @@
+import { FaHeart, FaMapMarkerAlt, FaRegHeart } from "react-icons/fa";
 import type { MarketItem } from "../../types/portal";
 import { VILLAGE_LABELS } from "../../data/mockPortalData";
 import styles from "./MarketCard.module.css";
@@ -18,7 +19,11 @@ export function MarketCard({ item, onToggleFavorite }: MarketCardProps) {
           aria-label="Сүйүктүүгө кошуу"
           onClick={() => onToggleFavorite?.(item.id)}
         >
-          {item.isFavorite ? "♥" : "♡"}
+          {item.isFavorite ? (
+            <FaHeart aria-hidden="true" />
+          ) : (
+            <FaRegHeart aria-hidden="true" />
+          )}
         </button>
       </div>
 
@@ -27,7 +32,10 @@ export function MarketCard({ item, onToggleFavorite }: MarketCardProps) {
         <p className={styles.price}>{item.price}</p>
 
         <div className={styles.meta}>
-          <span className={styles.village}>📍 {VILLAGE_LABELS[item.village]}</span>
+          <span className={styles.village}>
+            <FaMapMarkerAlt className={styles.metaIcon} aria-hidden="true" />
+            <span>{VILLAGE_LABELS[item.village]}</span>
+          </span>
           <span className={styles.date}>{item.date}</span>
         </div>
       </div>

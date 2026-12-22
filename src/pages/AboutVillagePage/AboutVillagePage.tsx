@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FaHome, FaMountain, FaUsers } from "react-icons/fa";
 import type { VillageSlug } from "../../types/portal";
 import {
   VILLAGES,
@@ -203,7 +204,7 @@ export function AboutVillagePage({
 
               <div className={styles.statItem}>
                 <span className={styles.statIcon} aria-hidden="true">
-                  👥
+                  <FaUsers />
                 </span>
                 <div>
                   <div className={styles.statValue}>
@@ -215,7 +216,7 @@ export function AboutVillagePage({
 
               <div className={styles.statItem}>
                 <span className={styles.statIcon} aria-hidden="true">
-                  🏠
+                  <FaHome />
                 </span>
                 <div>
                   <div className={styles.statValue}>
@@ -227,7 +228,7 @@ export function AboutVillagePage({
 
               <div className={styles.statItem}>
                 <span className={styles.statIcon} aria-hidden="true">
-                  ⛰️
+                  <FaMountain />
                 </span>
                 <div>
                   <div className={styles.statValue}>
