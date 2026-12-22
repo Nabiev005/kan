@@ -1,0 +1,286 @@
+.newsPage {
+  padding: 20px;
+  background: #f5f8f6;
+  min-height: 100vh;
+}
+
+/* BANNER */
+
+.banner {
+  height: 160px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  border-radius: 15px;
+
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.65), transparent),
+    url("/images/village.jpg") center/cover;
+}
+
+.banner h1 {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.banner p {
+  font-size: 14px;
+}
+
+/* MAIN CONTENT */
+
+.content {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  height: fit-content;
+}
+
+.sidebar h2 {
+  font-size: 19px;
+  margin-bottom: 20px;
+  color: #173d2c;
+}
+
+.categoryButton,
+.activeCategory {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 8px;
+  text-align: left;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.categoryButton {
+  background: transparent;
+  color: #333;
+}
+
+.categoryButton:hover {
+  background: #edf5ef;
+}
+
+.activeCategory {
+  background: #dff1e4;
+  color: #087b42;
+  font-weight: 600;
+}
+
+/* NEWS CONTENT */
+
+.newsContent {
+  min-width: 0;
+}
+
+/* SEARCH */
+
+.searchBox {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.searchBox input {
+  width: 300px;
+  padding: 13px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px 0 0 8px;
+  outline: none;
+}
+
+.searchBox input:focus {
+  border-color: #087b42;
+}
+
+.searchBox button {
+  padding: 0 20px;
+  border: none;
+  background: #087b42;
+  color: white;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+/* NEWS GRID */
+
+.newsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* NEWS CARD */
+
+.newsCard {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e9eeeb;
+  transition: 0.3s;
+}
+
+.newsCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.imageWrapper {
+  height: 160px;
+  position: relative;
+}
+
+.imageWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.date {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: white;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  color: #173d2c;
+}
+
+.cardBody {
+  padding: 15px;
+}
+
+.category {
+  display: inline-block;
+  padding: 5px 9px;
+  background: #e5f4e9;
+  color: #087b42;
+  border-radius: 5px;
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+.cardBody h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.cardBody p {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.cardBody a {
+  text-decoration: none;
+  color: #087b42;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* EMPTY MESSAGE */
+
+.empty {
+  padding: 40px;
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+}
+
+/* PAGINATION */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.pagination button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #e5f4e9;
+}
+
+.pagination .activePage {
+  background: #087b42;
+  color: white;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .newsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .newsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sidebar h2 {
+    width: 100%;
+  }
+
+  .categoryButton,
+  .activeCategory {
+    width: auto;
+    margin: 0;
+  }
+
+  .searchBox input {
+    width: 100%;
+  }
+
+  .banner {
+    padding: 25px;
+  }
+
+  .banner h1 {
+    font-size: 27px;
+  }
+}
