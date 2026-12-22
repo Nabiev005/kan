@@ -1,0 +1,218 @@
+.homePage {
+  width: 100%;
+  padding: 20px;
+  background: #f5f8f6;
+}
+
+/* HERO BANNER */
+
+.heroBanner {
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  padding: 40px;
+  border-radius: 16px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.65), transparent),
+    url("/images/village.jpg") center/cover no-repeat;
+  color: white;
+}
+
+.heroContent {
+  max-width: 550px;
+}
+
+.heroContent h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.heroContent p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.heroContent button {
+  padding: 13px 25px;
+  background: #087b42;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* CATEGORY BAR */
+
+.categoryBar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.categoryItem {
+  background: white;
+  padding: 22px 10px;
+  text-align: center;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.categoryItem:hover {
+  transform: translateY(-4px);
+  background: #e9f5ed;
+}
+
+.categoryItem span {
+  font-size: 30px;
+}
+
+.categoryItem h3 {
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+/* MAIN CONTENT */
+
+.mainContent {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+/* LATEST NEWS */
+
+.latestNews,
+.usefulContacts {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.sectionHeader h2,
+.usefulContacts h2 {
+  font-size: 21px;
+  color: #173d2c;
+}
+
+.sectionHeader a {
+  color: #087b42;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.newsList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.newsCard {
+  display: flex;
+  gap: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.newsCard img {
+  width: 150px;
+  height: 105px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.newsCard h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.newsCard span {
+  font-size: 12px;
+  color: #777;
+}
+
+.newsCard p {
+  font-size: 13px;
+  color: #666;
+  margin-top: 8px;
+}
+
+/* USEFUL CONTACTS */
+
+.usefulContacts {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  background: #f3f8f4;
+  border-radius: 10px;
+}
+
+.contactItem span {
+  font-size: 27px;
+}
+
+.contactItem h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.contactItem p {
+  font-size: 13px;
+  color: #666;
+}
+
+.usefulContacts button {
+  padding: 12px;
+  background: #087b42;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .mainContent {
+    grid-template-columns: 1fr;
+  }
+
+  .categoryBar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .heroContent h1 {
+    font-size: 27px;
+  }
+
+  .heroBanner {
+    min-height: 280px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .newsCard img {
+    width: 100px;
+    height: 90px;
+  }
+
+  .newsCard p {
+    display: none;
+  }
+}
