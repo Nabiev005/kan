@@ -26,8 +26,16 @@
 
 .logoMark {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
+.logoImage {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
 .brandText {
   display: flex;
   flex-direction: column;

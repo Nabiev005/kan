@@ -7,6 +7,7 @@ import type {
 } from "../../types/portal";
 import { VILLAGES } from "../../data/mockPortalData";
 import styles from "./Navbar.module.css";
+import Logo from "../../assets/images/logo.png";
 
 interface NavbarProps {
   activePage: PortalPage;
@@ -54,25 +55,6 @@ export function Navbar({
     };
   }, [villagesOpen]);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
-    };
-    const handleResize = () => {
-      if (window.innerWidth > 960) setMenuOpen(false);
-    };
-    const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", handleKey);
-    window.addEventListener("resize", handleResize);
-    return () => {
-      document.body.style.overflow = overflow;
-      document.removeEventListener("keydown", handleKey);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, [menuOpen]);
-
   const go = (page: PortalPage) => {
     onSelectPage(page);
     setMenuOpen(false);
@@ -87,16 +69,13 @@ export function Navbar({
   return (
     <header className={styles.navbar}>
       <div className={`wrap ${styles.inner}`}>
-        <button type="button" className={styles.brand} onClick={() => go("home")}>
-          <span className={styles.logoMark} aria-hidden="true">
-            <svg viewBox="0 0 40 40" width="40" height="40">
-              <circle cx="20" cy="20" r="19" fill="#1F4D3A" />
-              <path
-                d="M6 29 L15 15 L20 22 L25 13 L34 29 Z"
-                fill="#E8A33D"
-              />
-              <path d="M22 17 L25 13 L28 18 Z" fill="#fff" />
-            </svg>
+        <button
+          type="button"
+          className={styles.brand}
+          onClick={() => go("home")}
+        >
+          <span className={styles.logoMark}>
+            <img src={Logo} alt="" className={styles.logoImage} />
           </span>
           <span className={styles.brandText}>
             <span className={styles.brandTitle}>Кан айылы</span>
@@ -111,19 +90,13 @@ export function Navbar({
           aria-controls="main-nav"
           onClick={() => setMenuOpen((prev) => !prev)}
         >
-          {menuOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
-          <span className="visually-hidden">
-            {menuOpen ? "Менюну жабуу" : "Менюну ачуу"}
-          </span>
+          {menuOpen ? (
+            <FaTimes aria-hidden="true" />
+          ) : (
+            <FaBars aria-hidden="true" />
+          )}
+          <span className="visually-hidden">Менюну ачуу</span>
         </button>
-
-        {menuOpen && (
-          <div
-            className={styles.scrim}
-            aria-hidden="true"
-            onClick={() => setMenuOpen(false)}
-          />
-        )}
 
         <nav
           id="main-nav"

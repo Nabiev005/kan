@@ -21,16 +21,21 @@ export function HeroBanner({
 }: HeroBannerProps) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.photo} style={{ backgroundImage: `url(${image})` }}>
+      <div
+        className={styles.photo}
+        style={{ backgroundImage: `url(${image})` }}
+      >
         <div className={`wrap ${styles.inner}`}>
           <div className={styles.copy}>
-            <p className={styles.place}>Баткен району, Алтын-Бешик айыл аймагы</p>
+            <p className={styles.place}>
+              Баткен району, Алтын-Бешик айыл аймагы
+            </p>
             <h1 id="hero-title" className={styles.title}>
               Кан айылына кош келиңиз
             </h1>
             <p className={styles.subtitle}>
-              Кан, Сары-Талаа жана Тунук-Суу айылдарынын жаңылыктары, айыл
-              базары жана керектүү телефондору.
+              Айылдын жаңылыктары, жарыялары, базары жана керектүү телефондор
+              бир жерде.
             </p>
             <div className={styles.ctaRow}>
               <button

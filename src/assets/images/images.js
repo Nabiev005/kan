@@ -1,3 +1,3 @@
 import Kan from "./kan.png";
-
-export { Kan };
+import Logo from "./logo.png";
+export { Kan, Logo };
