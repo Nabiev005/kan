@@ -28,10 +28,13 @@ export interface NewsItem {
   date: string;
   category: NewsCategory;
   excerpt: string;
-  content?: string;
+  /** Толук тексттин абзацтары */
+  body: string[];
   image: string;
+  imageCredit?: string;
   village?: VillageSlug;
   views?: number;
+  author?: string;
 }
 
 export interface MarketItem {
@@ -42,9 +45,12 @@ export interface MarketItem {
   date: string;
   category: MarketCategory;
   image: string;
+  imageCredit?: string;
   phone?: string;
   whatsapp?: string;
   description?: string;
+  details?: { label: string; value: string }[];
+  seller?: string;
   isFavorite?: boolean;
 }
 
@@ -64,4 +70,11 @@ export interface VillageStats {
   elevation: string;
   quote: string;
   quoteAuthor?: string;
+}
+
+export interface GalleryItem {
+  id: string;
+  title: string;
+  image: string;
+  imageCredit?: string;
 }

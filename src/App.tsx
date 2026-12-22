@@ -122,7 +122,10 @@ export function App() {
             </div>
           )}
         </div>
-        <div className="wrap app-footer-bottom">© 2026 Кан айылы</div>
+        <div className="wrap app-footer-bottom">
+          <span>© 2026 Кан айыл өкмөтү</span>
+          <span>Сүрөттөр: time.kg, Wikimedia Commons (CC BY-SA), Unsplash</span>
+        </div>
       </footer>
     </div>
   );

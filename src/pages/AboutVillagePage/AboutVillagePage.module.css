@@ -187,6 +187,13 @@
   color: #7a5a24;
 }
 
+.galleryCredit {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--stone);
+}
+
 @media (max-width: 900px) {
   .mainGrid {
     grid-template-columns: 1fr;
@@ -194,5 +201,40 @@
 
   .articleCard {
     padding: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .topControls {
+    margin-bottom: 16px;
+  }
+
+  .tabsBar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    scrollbar-width: none;
+  }
+
+  .tabsBar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabBtn {
+    flex: none;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+
+  .articleCard {
+    padding: 18px 16px;
+  }
+
+  .paragraph {
+    font-size: 16px;
+  }
+
+  .photoBox {
+    border-radius: var(--r-panel);
   }
 }

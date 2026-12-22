@@ -2,6 +2,8 @@ import Kan from "../assets/images/kan.png";
 
 import type {
   ContactItem,
+  GalleryItem,
+  MarketCategory,
   MarketItem,
   NewsItem,
   VillageInfo,
@@ -9,32 +11,78 @@ import type {
   VillageStats,
 } from "../types/portal";
 
+/*
+ * Убактылуу сүрөттөр Wikimedia Commons'тон алынды (CC BY-SA).
+ * Айылдын өз сүрөттөрү даяр болгондо ушул жерден алмаштырыңыз.
+ */
+const wm = (path: string) =>
+  `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}`;
+
+export const IMAGES = {
+  kan: Kan,
+  street: wm(
+    "5/5e/Central_Street%2C_Sary-Dobo.JPG/960px-Central_Street%2C_Sary-Dobo.JPG"
+  ),
+  road: wm(
+    "a/ab/General_view%2C_Darkhum.JPG/960px-General_view%2C_Darkhum.JPG"
+  ),
+  office: wm(
+    "7/75/Administration_Building%2C_Village_Ak-Suu.JPG/960px-Administration_Building%2C_Village_Ak-Suu.JPG"
+  ),
+  school: wm(
+    "5/57/Maksim_Gorky_Secondary_School%2C_Village_Ak-Suu.JPG/960px-Maksim_Gorky_Secondary_School%2C_Village_Ak-Suu.JPG"
+  ),
+  adobe: wm(
+    "5/51/Milyanfan-adobe-brick-house-8039.jpg/960px-Milyanfan-adobe-brick-house-8039.jpg"
+  ),
+  apricotGarden: wm(
+    "8/80/Apricot_garden%2C_Dyikanbai_Joroyev_Incomplete_Secondary_School.JPG/960px-Apricot_garden%2C_Dyikanbai_Joroyev_Incomplete_Secondary_School.JPG"
+  ),
+  mountains: wm(
+    "e/e2/Turkestan_mountains_near_Ozgurush.jpg/960px-Turkestan_mountains_near_Ozgurush.jpg"
+  ),
+  ditch: wm("1/18/Street%2C_Iskra.jpg/960px-Street%2C_Iskra.jpg"),
+  bazaar: wm(
+    "d/dd/%D0%91%D0%B0%D0%BB%D1%8B%D0%BA%D1%87%D1%8B_-_street_market_Balykchy.jpg/960px-%D0%91%D0%B0%D0%BB%D1%8B%D0%BA%D1%87%D1%8B_-_street_market_Balykchy.jpg"
+  ),
+  hillside: wm(
+    "3/30/Stream_bed%2C_Dargaz.JPG/960px-Stream_bed%2C_Dargaz.JPG"
+  ),
+  cow: "https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=900&q=80",
+  apples:
+    "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=900&q=80",
+  tractor:
+    "https://images.unsplash.com/photo-1594771804886-a933bb2d609b?auto=format&fit=crop&w=900&q=80",
+};
+
+const CREDIT_NATAEV = "Сүрөт: Nataev, Wikimedia Commons, CC BY-SA";
+
 export const VILLAGES: VillageInfo[] = [
   {
     slug: "kan",
     name: "Кан айылы",
     areaName: "Алтын-Бешик аймагы, Баткен району",
     description:
-      "Баткен өрөөнүнүн кооз аймагында жайгашкан, бай тарыхы, эмгекчил эли жана мектеп-социалдык багыттагы демилгелери бар айыл.",
+      "Баткен өрөөнүндөгү эң чоң айылдардын бири. Мектеби, ФАПы жана айыл өкмөтү ушул жерде жайгашкан.",
   },
   {
     slug: "sary-talaa",
     name: "Сары-Талаа айылы",
     areaName: "Алтын-Бешик аймагы, Баткен району",
     description:
-      "Кең жайыттары, багбанчылыгы жана дыйканчылык өнүккөн Сары-Талаа айылы аймактын чарбалык турмушунда маанилүү орун ээлейт.",
+      "Кең жайыттары жана өрүк бактары менен белгилүү. Тургундардын көбү дыйканчылык жана багбанчылык менен алектенет.",
   },
   {
     slug: "tunuk-suu",
     name: "Тунук-Суу айылы",
     areaName: "Алтын-Бешик аймагы, Баткен району",
     description:
-      "Таза суусу, тоо этектеги жаратылышы жана ынтымактуу жамааты менен өзгөчөлөнгөн Тунук-Суу айылы.",
+      "Тоо этегиндеги кичинекей айыл. Аталышын айылдын четинен аккан таза булактан алган.",
   },
 ];
 
 export const VILLAGE_LABELS: Record<VillageSlug, string> = {
-  kan: "Кан айылы",
+  kan: "Кан",
   "sary-talaa": "Сары-Талаа",
   "tunuk-suu": "Тунук-Суу",
 };
@@ -42,104 +90,126 @@ export const VILLAGE_LABELS: Record<VillageSlug, string> = {
 export const LATEST_NEWS: NewsItem[] = [
   {
     id: "news-1",
-    title: "Кан айылында майрамдык жана коомдук иш-чара өттү",
+    title: "Айыл ичиндеги жолго шагыл төшөө башталды",
     date: "21.12.2026",
-    category: "Иш-чаралар",
+    category: "Жаңылыктар",
     excerpt:
-      "Айыл тургундары жана жаштардын катышуусунда маданий жана спорттук программа өтүп, аймактын ынтымагы дагы бир жолу бекемделди.",
-    content:
-      "Кан айылында өткөн иш-чарага мектеп окуучулары, мугалимдер, аксакалдар жана Сары-Талаа менен Тунук-Суудан келген коноктор катышты.",
-    image:
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
-    village: "kan",
-    views: 1240,
+      "Кандан Сары-Талаага чейинки 4 чакырым жолго шагыл төгүлүп, тегиздөө иштери жүрүп жатат. Иш январдын аягына чейин бүтөт.",
+    body: [
+      "Кандан Сары-Талаага чейинки 4 чакырым жолго шагыл төгүлүп, тегиздөө иштери жүрүп жатат. Каражат айыл өкмөтүнүн быйылкы бюджетинен жана райондун колдоосу менен бөлүндү.",
+      "Иш учурунда жолдун бир тарабы гана ачык болот. Жүк ташыган унааларга саат 9:00дөн 17:00гө чейин башка жол менен жүрүү сунушталат.",
+      "Ашар жолу менен жардам берем дегендер айыл өкмөтүнүн жер адисине кайрылсаңыздар болот. Шагыл ташууга трактору барлар өзгөчө керек.",
+    ],
+    image: IMAGES.road,
+    imageCredit: CREDIT_NATAEV,
+    village: "sary-talaa",
+    views: 856,
+    author: "Айыл өкмөтү",
   },
   {
     id: "news-2",
-    title: "Айыл ичиндеги жол оңдоо иштери башталды",
-    date: "19.12.2026",
-    category: "Жаңылыктар",
+    title: "Тунук-Сууда 26-декабрда ичүүчү суу болбойт",
+    date: "20.12.2026",
+    category: "Жарыялар",
     excerpt:
-      "Кан, Сары-Талаа жана Тунук-Суу багыттарындагы каттамды жеңилдетүү үчүн негизги көчөлөрдү түздөө жана шагыл төшөө иштери жүрүүдө.",
-    content:
-      "Жол оңдоо иштери этап-этабы менен жүргүзүлүп, айыл тургундарына алдын ала каттам жана кыймыл тартиби тууралуу маалымат берилет.",
-    image:
-      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
-    village: "sary-talaa",
-    views: 856,
+      "Түтүк оңдолуп жаткандыктан ишемби күнү саат 9:00дөн 17:00гө чейин суу берилбейт. Алдын ала суу камдап алыңыздар.",
+    body: [
+      "Суу пайдалануучулар бирикмеси Тунук-Суунун жогорку көчөсүндөгү эски түтүктү алмаштырат. Ушуга байланыштуу 26-декабрда, ишемби күнү, саат 9:00дөн 17:00гө чейин айылга ичүүчү суу берилбейт.",
+      "Иш эрте бүтсө, суу эртерээк коё берилет. Суроолор болсо бирикменин телефонуна чалыңыздар: +996 770 456 123.",
+    ],
+    image: IMAGES.hillside,
+    imageCredit: CREDIT_NATAEV,
+    village: "tunuk-suu",
+    views: 1240,
+    author: "Суу пайдалануучулар бирикмеси",
   },
   {
     id: "news-3",
-    title: "Жазгы багбанчылык жана сугат сезонуна даярдык жарыясы",
-    date: "17.12.2026",
-    category: "Жарыялар",
+    title: "Мектепте Жаңы жылдык кече 28-декабрда болот",
+    date: "19.12.2026",
+    category: "Иш-чаралар",
     excerpt:
-      "Суу пайдалануучулар бирикмеси жана жамааттык өкүлдөр арыктарды тазалоо жана кезектеги ашар күндөрүнүн графигин жарыялады.",
-    content:
-      "Бардык тургундарды арык-каналдарды тазалоого жигердүү катышууга чакырабыз. Толук график айылдык кеңештин жарыя тактасында жеткиликтүү.",
-    image:
-      "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80",
-    village: "tunuk-suu",
+      "Кан орто мектебинин окуучулары концерт даярдап жатышат. Ата-энелер жана айылдын бардык тургундары чакырылат.",
+    body: [
+      "Кан орто мектебинин окуучулары 28-декабрда саат 11:00дө мектептин залында Жаңы жылдык концерт коюшат. Программада ырлар, бийлер жана комуз менен чыгармалар бар.",
+      "Кечеден кийин башталгыч класстардын балдарына белектер таратылат. Белектерге айылдын ишкерлери жардам беришти, аларга чоң рахмат.",
+    ],
+    image: IMAGES.school,
+    imageCredit: CREDIT_NATAEV,
+    village: "kan",
     views: 742,
+    author: "Кан орто мектеби",
   },
 ];
 
 export const MORE_NEWS: NewsItem[] = [
   {
     id: "news-4",
-    title: "Быйылкы өрүк түшүмү өткөн жылдан жогору болду",
+    title: "Быйыл өрүк түшүмү мол болду",
     date: "15.12.2026",
     category: "Жаңылыктар",
     excerpt:
-      "Багбандардын айтымында, Кан жана Сары-Талаа бактарында өрүк менен алманын түшүмү өткөн жылга караганда арбын болду.",
-    content:
-      "Түшүмдү сактоо жана сатуу боюнча айыл өкмөтү жергиликтүү базар күндөрүн көбөйтүүнү пландап жатат. Сунуштарды айыл өкмөтүнө жеткирсеңиз болот.",
-    image:
-      "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=900&q=80",
+      "Сары-Талаа менен Кандын бактарында өрүк өткөн жылга караганда көп түштү. Кургатылган өрүктүн баасы да жакшы болду.",
+    body: [
+      "Багбандардын айтымында, быйыл жазында үшүк болбогондуктан өрүк мол түштү. Сары-Талаада айрым үй-бүлөлөр бир тонна кургатылган өрүк даярдашкан.",
+      "Кургатылган өрүктүн баасы күзүндө килограммы 180–250 сомдун тегерегинде болду. Айыл өкмөтү келерки жылы чогуу сатуу үчүн кооператив түзүүнү сунуштап жатат. Кызыкдар болгондор айыл өкмөтүнө кайрылсын.",
+    ],
+    image: IMAGES.apricotGarden,
+    imageCredit: CREDIT_NATAEV,
     village: "sary-talaa",
     views: 610,
+    author: "Айыл өкмөтү",
   },
   {
     id: "news-5",
-    title: "Жаштар арасында футбол боюнча айылдар аралык мелдеш",
+    title: "Арыктарды тазалоо боюнча ашар 10-январда",
     date: "13.12.2026",
-    category: "Иш-чаралар",
+    category: "Жарыялар",
     excerpt:
-      "Кан, Сары-Талаа жана Тунук-Суу командалары мектептин аянтчасында беттешет. Күйөрмандардын баары чакырылат.",
-    content:
-      "Мелдеш ишемби күнү саат 10:00дө башталат. Катышууну каалаган командалар мектептин дене тарбия мугалимине кайрылышы керек.",
-    image:
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
+      "Жазгы сугатка чейин башкы арыкты жана көчөлөрдөгү ичке арыктарды тазалап алабыз. Ар бир үйдөн бир киши чыгышы керек.",
+    body: [
+      "Жазгы сугат сезонуна даярдык катары 10-январда, ишемби күнү, саат 8:00дө Кандын борборунда чогулабыз. Ар бир үйдөн бир киши кетмени же күрөгү менен чыксын.",
+      "Ашарга чыга албаган үй-бүлөлөр суу пайдалануучулар бирикмесине кайрылып, башка күнгө макулдашып алсаңыздар болот.",
+    ],
+    image: IMAGES.ditch,
+    imageCredit: CREDIT_NATAEV,
     village: "kan",
     views: 534,
+    author: "Суу пайдалануучулар бирикмеси",
   },
   {
     id: "news-6",
-    title: "Ичүүчү суу түтүгүн оңдоо: суу убактылуу өчүрүлөт",
+    title: "Айылдар аралык футбол мелдеши: Сары-Талаа биринчи орунда",
     date: "11.12.2026",
-    category: "Жарыялар",
+    category: "Иш-чаралар",
     excerpt:
-      "Тунук-Суу айылында 14-декабрда саат 9:00дөн 17:00гө чейин ичүүчү суу берилбейт. Алдын ала суу камдап алыңыздар.",
-    content:
-      "Оңдоо иштерин айылдык суу пайдалануучулар бирикмеси жүргүзөт. Суроолор боюнча байланыштар бөлүмүндөгү номерге чалыңыз.",
-    image:
-      "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80",
-    village: "tunuk-suu",
+      "Үч айылдын жаштары мектептин аянтчасында беттешти. Финалда Сары-Талаа Канды 3:2 эсебинде утту.",
+    body: [
+      "Мелдешке Кан, Сары-Талаа жана Тунук-Суудан төрт команда катышты. Оюндар эки күнгө созулуп, мектептин аянтчасына көп күйөрман чогулду.",
+      "Финалда Сары-Талаа Канды 3:2 эсебинде утуп, кубокту алды. Мыкты оюнчу деп Тунук-Суунун капитаны табылды. Кийинки мелдеш жазында болот.",
+    ],
+    image: IMAGES.street,
+    imageCredit: CREDIT_NATAEV,
+    village: "sary-talaa",
     views: 902,
+    author: "Жаштар комитети",
   },
   {
     id: "news-7",
-    title: "Айыл өкмөтүндө тургундар менен ачык жыйын болот",
+    title: "Айыл өкмөтүндө тургундар менен жыйын болот",
     date: "09.12.2026",
     category: "Жарыялар",
     excerpt:
       "Келерки жылдын бюджети, жол жана суу маселелери талкууланат. Ар бир тургун өз сунушун айта алат.",
-    content:
-      "Жыйын айыл өкмөтүнүн залында жекшемби күнү саат 14:00дө өтөт.",
-    image:
-      "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=900&q=80",
+    body: [
+      "Жыйын 27-декабрда, жекшемби күнү, саат 14:00дө айыл өкмөтүнүн залында өтөт. Күн тартибинде: 2027-жылдын бюджети, жолдорду оңдоо жана Тунук-Сууга суу түтүгүн тартуу.",
+      "Сунуштарыңызды жазуу түрүндө алдын ала айыл өкмөтүнүн катчысына тапшырсаңыздар да болот.",
+    ],
+    image: IMAGES.office,
+    imageCredit: CREDIT_NATAEV,
     village: "kan",
     views: 455,
+    author: "Айыл өкмөтү",
   },
 ];
 
@@ -148,89 +218,135 @@ export const ALL_NEWS: NewsItem[] = [...LATEST_NEWS, ...MORE_NEWS];
 export const MARKET_ITEMS: MarketItem[] = [
   {
     id: "mkt-1",
-    title: "Сүттүү уй",
+    title: "Сүттүү уй сатылат",
     price: "120 000 сом",
     village: "kan",
     date: "20.12.2026",
     category: "Мал-жандык",
-    image:
-      "https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=800&q=80",
+    image: IMAGES.cow,
     phone: "+996700112233",
     whatsapp: "https://wa.me/996700112233",
-    description: "Жергиликтүү багымдагы, сүтүмдүү жана ден соолугу чың уй.",
+    description:
+      "Уй 5 жашта, үчүнчү музоосун туугандан бери күнүнө 14–15 литр сүт берет. Мүнөзү жоош, бала да саай алат. Ветеринардын справкасы бар.",
+    details: [
+      { label: "Жашы", value: "5 жаш" },
+      { label: "Сүтү", value: "күнүнө 14–15 л" },
+      { label: "Справка", value: "бар" },
+    ],
+    seller: "Бакыт",
     isFavorite: false,
   },
   {
     id: "mkt-2",
-    title: "Алма (таза, сапаттуу)",
-    price: "80 сом/кг",
+    title: "Алма, кышка сактоого",
+    price: "60 сом/кг",
     village: "sary-talaa",
     date: "19.12.2026",
     category: "Айыл чарба өнүмдөрү",
-    image:
-      "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=800&q=80",
+    image: IMAGES.apples,
     phone: "+996770445566",
     whatsapp: "https://wa.me/996770445566",
-    description: "Сары-Талаа бакчасынан жыйналган, сактоого ыңгайлуу алма.",
+    description:
+      "Өз бакчабыздан. Жертөлөдө сакталган, бузулбаган. 20 кг дан ашык алсаңыз 55 сомдон берем. Канга чейин жеткирип бере алам.",
+    details: [
+      { label: "Сорту", value: "Ренет, Голден" },
+      { label: "Бар болгону", value: "болжол менен 800 кг" },
+      { label: "Жеткирүү", value: "Канга чейин бекер" },
+    ],
+    seller: "Гүлнара эже",
     isFavorite: true,
   },
   {
     id: "mkt-3",
-    title: "Трактор (айыл чарба иштерине)",
-    price: "1 500 000 сом",
+    title: "МТЗ-82 трактору, соко менен",
+    price: "1 450 000 сом",
     village: "tunuk-suu",
     date: "18.12.2026",
     category: "Айыл чарба техникасы",
-    image:
-      "https://images.unsplash.com/photo-1594771804886-a933bb2d609b?auto=format&fit=crop&w=800&q=80",
+    image: IMAGES.tractor,
     phone: "+996555778899",
     whatsapp: "https://wa.me/996555778899",
-    description: "Жер айдоо, ташуу жана чарбалык жумуштарга даяр абалда.",
+    description:
+      "2012-жылкы, кыймылдаткычы былтыр оңдолгон. Соко жана чиркегичи кошо берилет. Документтери толук. Келип көрүп, айдап көрсөңүз болот.",
+    details: [
+      { label: "Жылы", value: "2012" },
+      { label: "Абалы", value: "жакшы, иштеп турат" },
+      { label: "Кошо берилет", value: "соко, чиркегич" },
+    ],
+    seller: "Азамат",
     isFavorite: false,
   },
   {
     id: "mkt-4",
-    title: "Жаңы союлган кой эти",
-    price: "620 сом/кг",
+    title: "Жаңы терилген өрүк, чака менен",
+    price: "350 сом/чака",
     village: "kan",
     date: "18.12.2026",
     category: "Айыл чарба өнүмдөрү",
-    image:
-      "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=800&q=80",
+    image: IMAGES.bazaar,
+    imageCredit: "Сүрөт: Arthoum, Wikimedia Commons, CC BY-SA",
     phone: "+996702334455",
     whatsapp: "https://wa.me/996702334455",
-    description: "Таза, санитардык талаптарга ылайык даярдалган эт.",
+    description:
+      "Кургатылган жана тоңдурулган өрүк да бар. Чоң буйрутма болсо алдын ала жазып коюңуз. Баткен базарына да алып барабыз.",
+    details: [
+      { label: "Түрү", value: "жаңы, кургатылган" },
+      { label: "Чаканын көлөмү", value: "10 литр" },
+    ],
+    seller: "Нурлан",
     isFavorite: false,
   },
   {
     id: "mkt-5",
-    title: "Үй / жер тилкеси тууралуу сунуш",
+    title: "Үй жана 8 сотик жер",
     price: "Келишим баада",
     village: "sary-talaa",
     date: "16.12.2026",
     category: "Кыймылсыз мүлк",
-    image:
-      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80",
+    image: IMAGES.hillside,
+    imageCredit: CREDIT_NATAEV,
     phone: "+996778990011",
     whatsapp: "https://wa.me/996778990011",
-    description: "Документтери так, суу жана электр линиясына жакын жайгашкан.",
+    description:
+      "4 бөлмөлүү саман үй, жанында сарай жана короо бар. Жарык жана ичүүчү суу кирген. Жердин документтери даяр, мамлекеттик акты бар.",
+    details: [
+      { label: "Бөлмө", value: "4" },
+      { label: "Жер", value: "8 сотик" },
+      { label: "Жарык, суу", value: "бар" },
+    ],
+    seller: "Эрмек",
     isFavorite: false,
   },
   {
     id: "mkt-6",
-    title: "Курулуш жана устачылык кызматтары",
+    title: "Саман кыш куюп берем, үй тургузам",
     price: "Келишим баада",
     village: "tunuk-suu",
     date: "15.12.2026",
     category: "Жумуш жана кызмат",
-    image:
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80",
+    image: IMAGES.adobe,
+    imageCredit: "Сүрөт: Vmenkov, Wikimedia Commons, CC BY-SA",
     phone: "+996550223344",
     whatsapp: "https://wa.me/996550223344",
-    description: "Дубал тургузуу, шыбак, чатыр жабуу жана оңдоо иштери.",
+    description:
+      "Бригада менен иштейбиз: саман кыш куюу, дубал тургузуу, шыбак жана чатыр жабуу. 15 жылдан бери ушул иште. Мурунку иштерибизди көрсөтө алабыз.",
+    details: [
+      { label: "Бригада", value: "4 киши" },
+      { label: "Тажрыйба", value: "15 жыл" },
+    ],
+    seller: "Улан уста",
     isFavorite: false,
   },
 ];
+
+/** Жаңы жарнамага сүрөт жүктөлбөсө, категорияга жараша коюлат */
+export const CATEGORY_IMAGES: Record<MarketCategory, string> = {
+  "Мал-жандык": IMAGES.cow,
+  "Айыл чарба өнүмдөрү": IMAGES.bazaar,
+  "Айыл чарба техникасы": IMAGES.tractor,
+  "Кыймылсыз мүлк": IMAGES.hillside,
+  "Жумуш жана кызмат": IMAGES.adobe,
+};
 
 export const USEFUL_CONTACTS: ContactItem[] = [
   {
@@ -244,7 +360,7 @@ export const USEFUL_CONTACTS: ContactItem[] = [
   },
   {
     id: "cnt-2",
-    label: "Мектеп",
+    label: "Кан орто мектеби",
     phone: "+996 312 987 789",
     whatsapp: "https://wa.me/996312987789",
     kind: "school",
@@ -253,7 +369,7 @@ export const USEFUL_CONTACTS: ContactItem[] = [
   },
   {
     id: "cnt-3",
-    label: "Оорукана / ФАП",
+    label: "ФАП (медпункт)",
     phone: "+996 555 987 654",
     whatsapp: "https://wa.me/996555987654",
     kind: "health",
@@ -283,33 +399,40 @@ export const VILLAGE_STATS: VillageStats = {
   population: 5600,
   households: 1200,
   elevation: "1 650 м",
-  quote: "Кан айылы — кыргыз элинин бермети",
-  quoteAuthor: "Аймактык жамаат",
+  quote: "Ынтымак бар жерде ырыс бар.",
+  quoteAuthor: "Кыргыз макалы",
 };
 
 export const VILLAGE_HISTORY_TEXT =
-  "Кан айылы Баткен облусунун кооз өрөөндөрүнүн биринде жайгашкан. Айылдын тарыхы тереңде, эл эмгекчил, салт-санаасын сактаган эл катары белгилүү. Бүгүнкү күндө айылда заманбап мектеп, бала бакча, медицина борбору жана башка социалдык объектилер бар.";
+  "Кан айылы Баткен облусунун тоолуу өрөөндөрүнүн биринде жайгашкан. Айылдын тарыхы тереңде: улуулардын айтымында, бул жерге эл байыртадан эле жайыт жана суу издеп келип отурукташкан. Бүгүн айылда орто мектеп, бала бакча, ФАП жана айыл өкмөтү иштейт.";
 
 export const VILLAGE_GEOGRAPHY_TEXT =
-  "Кан, Сары-Талаа жана Тунук-Суу айылдары тоо этектерине жана сугат жерлерге жакын жайгашып, багбанчылык, дыйканчылык жана мал чарбачылык үчүн ыңгайлуу табигый шарттарга ээ.";
+  "Кан, Сары-Талаа жана Тунук-Суу айылдары тоо этегинде, сугат жерлерге жакын жайгашкан. Жайы ысык, кышы салыштырмалуу жумшак болгондуктан өрүк, алма жана жүзүм жакшы өсөт. Тоодогу жайыттарга жайында мал айдалат.";
 
-export const VILLAGE_GALLERY: { id: string; title: string; image: string }[] = [
+export const VILLAGE_GALLERY: GalleryItem[] = [
   {
     id: "gal-1",
-    title: "Айыл панорамасы",
-    image: Kan,
+    title: "Тоо этегиндеги айыл жана терек токою",
+    image: IMAGES.kan,
+    imageCredit: "Сүрөт: time.kg",
   },
   {
     id: "gal-2",
-    title: "Тоо этеги жана жайыттар",
-    image:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
+    title: "Тоодон аккан суу жана теректер",
+    image: IMAGES.mountains,
+    imageCredit: CREDIT_NATAEV,
   },
   {
     id: "gal-3",
-    title: "Айылдык көчө жана бактары",
-    image:
-      "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=900&q=80",
+    title: "Терек тигилген айыл көчөсү",
+    image: IMAGES.street,
+    imageCredit: CREDIT_NATAEV,
+  },
+  {
+    id: "gal-4",
+    title: "Өрүк багы",
+    image: IMAGES.apricotGarden,
+    imageCredit: CREDIT_NATAEV,
   },
 ];
 

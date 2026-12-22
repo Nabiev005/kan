@@ -144,6 +144,9 @@ export function AboutVillagePage({
                   />
                   <figcaption className={styles.galleryCaption}>
                     {item.title}
+                    {item.imageCredit && (
+                      <span className={styles.galleryCredit}>{item.imageCredit}</span>
+                    )}
                   </figcaption>
                 </figure>
               ))}

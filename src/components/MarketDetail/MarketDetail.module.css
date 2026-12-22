@@ -1,0 +1,187 @@
+.figure {
+  margin: 0;
+  position: relative;
+  background: var(--juniper-soft);
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 440px;
+  object-fit: cover;
+}
+
+.credit {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #f1f1f1;
+  font-size: 11px;
+}
+
+.body {
+  padding: 20px 28px 28px;
+}
+
+.price {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 30px);
+  font-weight: 700;
+  color: var(--juniper);
+}
+
+.title {
+  font-family: var(--font-body);
+  font-size: 21px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--stone);
+}
+
+.meta svg {
+  color: var(--apricot);
+  vertical-align: -1px;
+}
+
+.details {
+  margin: 20px 0 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  overflow: hidden;
+}
+
+.detailRow {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 12px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+
+.detailRow:nth-child(odd) {
+  background: var(--leaf-bg);
+}
+
+.detailRow dt {
+  color: var(--stone);
+}
+
+.detailRow dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.subhead {
+  font-family: var(--font-body);
+  font-size: 16px;
+  margin: 22px 0 6px;
+}
+
+.desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #2c3a33;
+  max-width: 66ch;
+}
+
+.seller {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.sellerIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--apricot-soft);
+  color: #8a5a10;
+  display: grid;
+  place-items: center;
+}
+
+.sellerName,
+.sellerPhone {
+  margin: 0;
+}
+
+.sellerName {
+  font-weight: 700;
+}
+
+.sellerPhone {
+  font-size: 14px;
+  color: var(--stone);
+}
+
+.tip {
+  margin: 18px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--r-control);
+  background: var(--apricot-soft);
+  font-size: 14px;
+  color: #6b4a12;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.call,
+.wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.call {
+  background: var(--juniper);
+  color: var(--white);
+}
+
+.call:hover {
+  background: var(--juniper-deep);
+}
+
+.wa {
+  background: #25a35a;
+  color: var(--white);
+}
+
+.wa:hover {
+  background: #1e8a4c;
+}
+
+@media (max-width: 640px) {
+  .body {
+    padding: 16px 16px 24px;
+  }
+
+  .image {
+    max-height: 300px;
+  }
+}

@@ -1,30 +1,23 @@
-# React + TypeScript + Vite
+# Кан айылы: жамааттык портал
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Кан, Сары-Талаа жана Тунук-Суу айылдарынын сайты: жаңылыктар, айыл базар, байланыштар.
 
-Currently, two official plugins are available:
+## Иштетүү
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```bash
+npm install
+npm run dev      # иштеп чыгуу режими
+npm run build    # даяр версияны куруу (dist/ папкасына)
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+## Маалыматты өзгөртүү
+
+Жаңылыктар, жарнамалар, байланыштар жана айыл тууралуу тексттер
+`src/data/mockPortalData.ts` файлында турат.
+
+## Сүрөттөр
+
+Убактылуу сүрөттөрдүн бир бөлүгү Wikimedia Commons'тон алынган (CC BY-SA 3.0/4.0,
+авторлору: Nataev, Vmenkov, Arthoum), калганы Unsplash'тан. Башкы беттеги
+сүрөт: time.kg. Айылдын өз сүрөттөрү даяр болгондо `src/data/mockPortalData.ts`
+ичиндеги `IMAGES` тизмесинен алмаштырыңыз.

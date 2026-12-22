@@ -1,6 +1,6 @@
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import type { PortalPage } from "../../types/portal";
-import { USEFUL_CONTACTS, VILLAGE_LABELS } from "../../data/mockPortalData";
+import { IMAGES, USEFUL_CONTACTS, VILLAGE_LABELS } from "../../data/mockPortalData";
 import { PageHeader } from "../../components/PageHeader/PageHeader";
 import { ContactIcon } from "../../components/ContactIcon/ContactIcon";
 import styles from "./ContactsPage.module.css";
@@ -15,7 +15,7 @@ export function ContactsPage({ onSelectPage }: ContactsPageProps) {
       <PageHeader
         title="Байланыштар"
         intro="Айыл өкмөтү, мектеп, медицина жана суу маселелери боюнча кимге чалуу керек."
-        image="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80"
+        image={IMAGES.office}
         onGoHome={onSelectPage}
       />
 

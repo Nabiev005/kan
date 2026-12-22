@@ -1,20 +1,27 @@
-import { FaHeart, FaMapMarkerAlt, FaPhoneAlt, FaRegHeart, FaWhatsapp } from "react-icons/fa";
+import { FaHeart, FaMapMarkerAlt, FaPhoneAlt, FaRegHeart } from "react-icons/fa";
 import type { MarketItem } from "../../types/portal";
 import { VILLAGE_LABELS } from "../../data/mockPortalData";
 import styles from "./MarketCard.module.css";
 
 interface MarketCardProps {
   item: MarketItem;
+  onOpen: (item: MarketItem) => void;
   onToggleFavorite?: (id: string) => void;
-  compact?: boolean;
 }
 
-export function MarketCard({ item, onToggleFavorite, compact = false }: MarketCardProps) {
+export function MarketCard({ item, onOpen, onToggleFavorite }: MarketCardProps) {
   return (
     <article className={styles.card}>
       <div className={styles.imageWrap}>
-        <img src={item.image} alt={item.title} className={styles.image} loading="lazy" />
-        <span className={styles.category}>{item.category}</span>
+        <button
+          type="button"
+          className={styles.imageBtn}
+          onClick={() => onOpen(item)}
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <img src={item.image} alt="" className={styles.image} loading="lazy" />
+        </button>
         {onToggleFavorite && (
           <button
             type="button"
@@ -30,8 +37,11 @@ export function MarketCard({ item, onToggleFavorite, compact = false }: MarketCa
 
       <div className={styles.body}>
         <p className={styles.price}>{item.price}</p>
-        <h3 className={styles.title}>{item.title}</h3>
-        {!compact && item.description && <p className={styles.desc}>{item.description}</p>}
+        <h3 className={styles.title}>
+          <button type="button" onClick={() => onOpen(item)}>
+            {item.title}
+          </button>
+        </h3>
 
         <div className={styles.meta}>
           <span className={styles.village}>
@@ -41,27 +51,25 @@ export function MarketCard({ item, onToggleFavorite, compact = false }: MarketCa
           <span>{item.date}</span>
         </div>
 
-        {!compact && (item.phone || item.whatsapp) && (
-          <div className={styles.contactRow}>
-            {item.phone && (
-              <a className={styles.callBtn} href={`tel:${item.phone}`}>
-                <FaPhoneAlt aria-hidden="true" />
-                <span>Чалуу</span>
-              </a>
-            )}
-            {item.whatsapp && (
-              <a
-                className={styles.waBtn}
-                href={item.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <FaWhatsapp aria-hidden="true" />
-                <span>WhatsApp</span>
-              </a>
-            )}
-          </div>
-        )}
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.moreBtn}
+            onClick={() => onOpen(item)}
+            aria-label={`Толук маалымат: ${item.title}`}
+          >
+            Толук маалымат
+          </button>
+          {item.phone && (
+            <a
+              className={styles.callBtn}
+              href={`tel:${item.phone}`}
+              aria-label={`Сатуучуга чалуу: ${item.phone}`}
+            >
+              <FaPhoneAlt aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );

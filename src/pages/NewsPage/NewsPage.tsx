@@ -2,13 +2,15 @@ import { useMemo, useState } from "react";
 import { FaArrowLeft, FaArrowRight, FaSearch } from "react-icons/fa";
 import type {
   NewsCategory,
+  NewsItem,
   PortalPage,
   VillageFilterValue,
 } from "../../types/portal";
-import { ALL_NEWS } from "../../data/mockPortalData";
+import { ALL_NEWS, IMAGES } from "../../data/mockPortalData";
 import { PageHeader } from "../../components/PageHeader/PageHeader";
 import { VillageFilter } from "../../components/VillageFilter/VillageFilter";
 import { NewsCard } from "../../components/NewsCard/NewsCard";
+import { NewsDetail } from "../../components/NewsDetail/NewsDetail";
 import styles from "./NewsPage.module.css";
 
 interface NewsPageProps {
@@ -34,6 +36,7 @@ export function NewsPage({
   const [activeCategory, setActiveCategory] = useState<NewsCategory | "all">("all");
   const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const [openNews, setOpenNews] = useState<NewsItem | null>(null);
 
   const filteredNews = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -72,7 +75,7 @@ export function NewsPage({
       <PageHeader
         title="Жаңылыктар"
         intro="Айыл өкмөтүнүн жарыялары, жамааттын иш-чаралары жана үч айылдын күнүмдүк кабарлары."
-        image="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80"
+        image={IMAGES.street}
         onGoHome={onSelectPage}
       />
 
@@ -127,7 +130,7 @@ export function NewsPage({
         {currentNews.length > 0 ? (
           <div className={styles.grid}>
             {currentNews.map((item) => (
-              <NewsCard key={item.id} item={item} />
+              <NewsCard key={item.id} item={item} onOpen={setOpenNews} />
             ))}
           </div>
         ) : (
@@ -172,6 +175,8 @@ export function NewsPage({
           </nav>
         )}
       </div>
+
+      {openNews && <NewsDetail item={openNews} onClose={() => setOpenNews(null)} />}
     </div>
   );
 }

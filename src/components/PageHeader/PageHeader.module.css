@@ -64,3 +64,28 @@
 .actions {
   margin-top: 22px;
 }
+
+@media (max-width: 560px) {
+  .header {
+    margin-bottom: 20px;
+  }
+
+  .inner {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .crumbs {
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  .intro {
+    font-size: 15px;
+    margin-top: 8px;
+  }
+
+  .actions {
+    margin-top: 16px;
+  }
+}

@@ -32,11 +32,21 @@
 
 @media (max-width: 560px) {
   .group {
-    border-radius: var(--r-panel);
     display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .group::-webkit-scrollbar {
+    display: none;
   }
 
   .option {
-    flex: 1 1 auto;
+    flex: none;
+    min-height: 40px;
+    white-space: nowrap;
+    padding: 8px 14px;
   }
 }

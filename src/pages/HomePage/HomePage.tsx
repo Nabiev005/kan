@@ -1,4 +1,5 @@
-import type { PortalPage } from "../../types/portal";
+import { useState } from "react";
+import type { MarketItem, NewsItem, PortalPage } from "../../types/portal";
 import Kan from "../../assets/images/kan.png";
 import {
   ALL_NEWS,
@@ -11,6 +12,8 @@ import { CategoryBar } from "../../components/CategoryBar/CategoryBar";
 import { NewsCard } from "../../components/NewsCard/NewsCard";
 import { UsefulContacts } from "../../components/UsefulContacts/UsefulContacts";
 import { MarketCard } from "../../components/MarketCard/MarketCard";
+import { NewsDetail } from "../../components/NewsDetail/NewsDetail";
+import { MarketDetail } from "../../components/MarketDetail/MarketDetail";
 import styles from "./HomePage.module.css";
 
 interface HomePageProps {
@@ -19,6 +22,8 @@ interface HomePageProps {
 
 export function HomePage({ onSelectPage }: HomePageProps) {
   const latestAnnouncement = ALL_NEWS.find((n) => n.category === "Жарыялар");
+  const [openNews, setOpenNews] = useState<NewsItem | null>(null);
+  const [openItem, setOpenItem] = useState<MarketItem | null>(null);
 
   return (
     <div>
@@ -27,7 +32,7 @@ export function HomePage({ onSelectPage }: HomePageProps) {
         announcement={latestAnnouncement}
         onAboutClick={() => onSelectPage("about")}
         onMarketClick={() => onSelectPage("market")}
-        onAnnouncementClick={() => onSelectPage("news")}
+        onAnnouncementClick={() => latestAnnouncement && setOpenNews(latestAnnouncement)}
       />
 
       <CategoryBar onSelectPage={onSelectPage} />
@@ -46,7 +51,7 @@ export function HomePage({ onSelectPage }: HomePageProps) {
           </div>
           <div className={styles.newsList}>
             {LATEST_NEWS.map((item) => (
-              <NewsCard key={item.id} item={item} layout="row" />
+              <NewsCard key={item.id} item={item} layout="row" onOpen={setOpenNews} />
             ))}
           </div>
         </section>
@@ -75,10 +80,13 @@ export function HomePage({ onSelectPage }: HomePageProps) {
         </div>
         <div className={styles.marketGrid}>
           {MARKET_ITEMS.slice(0, 4).map((item) => (
-            <MarketCard key={item.id} item={item} compact />
+            <MarketCard key={item.id} item={item} onOpen={setOpenItem} />
           ))}
         </div>
       </section>
+
+      {openNews && <NewsDetail item={openNews} onClose={() => setOpenNews(null)} />}
+      {openItem && <MarketDetail item={openItem} onClose={() => setOpenItem(null)} />}
     </div>
   );
 }

@@ -7,7 +7,7 @@ interface OrnamentProps {
 }
 
 /**
- * Кочкор мүйүз оюм-чийими — шырдактагыдай кайталанган тилке.
+ * Кочкор мүйүз оюм-чийими, шырдактагыдай кайталанган тилке.
  */
 export function Ornament({ tone = "juniper", className = "" }: OrnamentProps) {
   const patternId = useId().replace(/:/g, "");

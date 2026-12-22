@@ -91,6 +91,16 @@ a {
   padding: 0 20px;
 }
 
+@media (max-width: 560px) {
+  .wrap {
+    padding: 0 16px;
+  }
+
+  .app-main {
+    padding-bottom: 48px;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -181,6 +191,10 @@ a {
   padding-bottom: 18px;
   font-size: 13px;
   color: #a9bfb1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 20px;
 }
 
 @media (max-width: 760px) {

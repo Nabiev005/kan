@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { FaEye, FaMapMarkerAlt } from "react-icons/fa";
 import type { NewsItem } from "../../types/portal";
 import { VILLAGE_LABELS, formatNumber } from "../../data/mockPortalData";
@@ -7,6 +6,7 @@ import styles from "./NewsCard.module.css";
 interface NewsCardProps {
   item: NewsItem;
   layout?: "row" | "tile";
+  onOpen: (item: NewsItem) => void;
 }
 
 const CATEGORY_CLASS: Record<NewsItem["category"], string> = {
@@ -15,15 +15,18 @@ const CATEGORY_CLASS: Record<NewsItem["category"], string> = {
   "Иш-чаралар": styles.catEvent,
 };
 
-export function NewsCard({ item, layout = "tile" }: NewsCardProps) {
-  const [expanded, setExpanded] = useState(false);
-  const contentId = `${item.id}-content`;
-
+export function NewsCard({ item, layout = "tile", onOpen }: NewsCardProps) {
   return (
     <article className={`${styles.card} ${layout === "row" ? styles.row : styles.tile}`}>
-      <div className={styles.imageWrap}>
+      <button
+        type="button"
+        className={styles.imageWrap}
+        onClick={() => onOpen(item)}
+        tabIndex={-1}
+        aria-hidden="true"
+      >
         <img src={item.image} alt="" className={styles.image} loading="lazy" />
-      </div>
+      </button>
 
       <div className={styles.body}>
         <div className={styles.topLine}>
@@ -33,14 +36,12 @@ export function NewsCard({ item, layout = "tile" }: NewsCardProps) {
           <time className={styles.date}>{item.date}</time>
         </div>
 
-        <h3 className={styles.title}>{item.title}</h3>
+        <h3 className={styles.title}>
+          <button type="button" onClick={() => onOpen(item)}>
+            {item.title}
+          </button>
+        </h3>
         <p className={styles.excerpt}>{item.excerpt}</p>
-
-        {expanded && item.content && (
-          <p id={contentId} className={styles.content}>
-            {item.content}
-          </p>
-        )}
 
         <div className={styles.footer}>
           <span className={styles.meta}>
@@ -57,17 +58,14 @@ export function NewsCard({ item, layout = "tile" }: NewsCardProps) {
             )}
           </span>
 
-          {item.content && (
-            <button
-              type="button"
-              className={styles.more}
-              aria-expanded={expanded}
-              aria-controls={contentId}
-              onClick={() => setExpanded((prev) => !prev)}
-            >
-              {expanded ? "Жыйноо" : "Толук окуу"}
-            </button>
-          )}
+          <button
+            type="button"
+            className={styles.more}
+            onClick={() => onOpen(item)}
+            aria-label={`Толук маалымат: ${item.title}`}
+          >
+            Толук маалымат
+          </button>
         </div>
       </div>
     </article>

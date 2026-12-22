@@ -54,6 +54,25 @@ export function Navbar({
     };
   }, [villagesOpen]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const handleResize = () => {
+      if (window.innerWidth > 960) setMenuOpen(false);
+    };
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKey);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      document.body.style.overflow = overflow;
+      document.removeEventListener("keydown", handleKey);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [menuOpen]);
+
   const go = (page: PortalPage) => {
     onSelectPage(page);
     setMenuOpen(false);
@@ -93,8 +112,18 @@ export function Navbar({
           onClick={() => setMenuOpen((prev) => !prev)}
         >
           {menuOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
-          <span className="visually-hidden">Менюну ачуу</span>
+          <span className="visually-hidden">
+            {menuOpen ? "Менюну жабуу" : "Менюну ачуу"}
+          </span>
         </button>
+
+        {menuOpen && (
+          <div
+            className={styles.scrim}
+            aria-hidden="true"
+            onClick={() => setMenuOpen(false)}
+          />
+        )}
 
         <nav
           id="main-nav"

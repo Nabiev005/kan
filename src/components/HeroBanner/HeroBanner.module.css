@@ -43,7 +43,6 @@
   font-size: clamp(32px, 5.4vw, 60px);
   line-height: 1.08;
   font-weight: 700;
-  animation: rise 0.7s ease-out both;
 }
 
 .subtitle {
@@ -131,24 +130,22 @@
   color: var(--stone);
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @media (max-width: 860px) {
+  .photo::before {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 52, 38, 0.05) 0%,
+      rgba(20, 52, 38, 0.6) 35%,
+      rgba(20, 52, 38, 0.94) 70%
+    );
+  }
+
   .inner {
     grid-template-columns: 1fr;
     min-height: auto;
-    padding-top: 48px;
-    padding-bottom: 36px;
-    gap: 28px;
+    padding-top: 200px;
+    padding-bottom: 28px;
+    gap: 24px;
   }
 
   .notice {
@@ -158,5 +155,31 @@
 
   .subtitle {
     font-size: 16px;
+    margin-top: 12px;
+  }
+
+  .place {
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .ctaRow {
+    margin-top: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ctaRow {
+    flex-direction: column;
+  }
+
+  .ctaPrimary,
+  .ctaGhost {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  .notice {
+    padding: 16px;
   }
 }

@@ -24,13 +24,13 @@ export function HeroBanner({
       <div className={styles.photo} style={{ backgroundImage: `url(${image})` }}>
         <div className={`wrap ${styles.inner}`}>
           <div className={styles.copy}>
-            <p className={styles.place}>Баткен облусу, Алтын-Бешик аймагы</p>
+            <p className={styles.place}>Баткен району, Алтын-Бешик айыл аймагы</p>
             <h1 id="hero-title" className={styles.title}>
-              Кан, Сары-Талаа, Тунук-Суу — бир жамаат
+              Кан айылына кош келиңиз
             </h1>
             <p className={styles.subtitle}>
-              Айылдын жаңылыктары, жарыялары, базары жана керектүү телефондор бир
-              жерде.
+              Кан, Сары-Талаа жана Тунук-Суу айылдарынын жаңылыктары, айыл
+              базары жана керектүү телефондору.
             </p>
             <div className={styles.ctaRow}>
               <button

@@ -18,8 +18,15 @@ import type {
   VillageFilterValue,
   VillageSlug,
 } from "../../types/portal";
-import { MARKET_ITEMS, VILLAGES, todayString } from "../../data/mockPortalData";
+import {
+  CATEGORY_IMAGES,
+  IMAGES,
+  MARKET_ITEMS,
+  VILLAGES,
+  todayString,
+} from "../../data/mockPortalData";
 import { MarketCard } from "../../components/MarketCard/MarketCard";
+import { MarketDetail } from "../../components/MarketDetail/MarketDetail";
 import { PageHeader } from "../../components/PageHeader/PageHeader";
 import { VillageFilter } from "../../components/VillageFilter/VillageFilter";
 import styles from "./MarketPage.module.css";
@@ -48,19 +55,6 @@ const CATEGORY_ICONS: Record<MarketCategory, IconType> = {
   "Жумуш жана кызмат": FaBriefcase,
 };
 
-const CATEGORY_IMAGES: Record<MarketCategory, string> = {
-  "Мал-жандык":
-    "https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=800&q=80",
-  "Айыл чарба өнүмдөрү":
-    "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=800&q=80",
-  "Айыл чарба техникасы":
-    "https://images.unsplash.com/photo-1594771804886-a933bb2d609b?auto=format&fit=crop&w=800&q=80",
-  "Кыймылсыз мүлк":
-    "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80",
-  "Жумуш жана кызмат":
-    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80",
-};
-
 const PHONE_PATTERN = /^996\d{9}$/;
 
 export function MarketPage({
@@ -74,6 +68,8 @@ export function MarketPage({
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<MarketCategory | "all">("all");
   const [justPosted, setJustPosted] = useState(false);
+  const [openItemId, setOpenItemId] = useState<string | null>(null);
+  const openItem = items.find((i) => i.id === openItemId) ?? null;
 
   const [newTitle, setNewTitle] = useState("");
   const [newPrice, setNewPrice] = useState("");
@@ -168,8 +164,8 @@ export function MarketPage({
     <div>
       <PageHeader
         title="Айыл базар"
-        intro="Мал, түшүм, техника, үй-жай жана жумуш. Сатуучуга түз чалып же WhatsApp аркылуу жазып сүйлөшөсүз."
-        image="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80"
+        intro="Мал, түшүм, техника, үй-жай жана жумуш. Сатуучуга түз чалып же WhatsApp'ка жазып сүйлөшөсүз."
+        image={IMAGES.bazaar}
         onGoHome={onSelectPage}
       >
         <div className={styles.headerActions}>
@@ -362,13 +358,20 @@ export function MarketPage({
             ) : (
               <div className={styles.grid}>
                 {filteredItems.map((item) => (
-                  <MarketCard key={item.id} item={item} onToggleFavorite={handleToggleFavorite} />
+                  <MarketCard
+                    key={item.id}
+                    item={item}
+                    onOpen={(it) => setOpenItemId(it.id)}
+                    onToggleFavorite={handleToggleFavorite}
+                  />
                 ))}
               </div>
             )}
           </section>
         </div>
       </div>
+
+      {openItem && <MarketDetail item={openItem} onClose={() => setOpenItemId(null)} />}
     </div>
   );
 }

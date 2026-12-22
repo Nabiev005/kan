@@ -2,8 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
+  background: var(--white);
   border-bottom: 1px solid var(--line);
 }
 
@@ -153,6 +152,10 @@
   background: #f0b354;
 }
 
+.scrim {
+  display: none;
+}
+
 .menuToggle {
   display: none;
   background: none;
@@ -171,12 +174,24 @@
     display: inline-flex;
   }
 
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 68px 0 0 0;
+    background: rgba(15, 30, 22, 0.45);
+    z-index: 1;
+  }
+
   .nav {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
+    z-index: 2;
+    max-height: calc(100vh - 68px);
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
     flex-direction: column;
     align-items: stretch;
     gap: 2px;
