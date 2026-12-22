@@ -1,0 +1,42 @@
+.group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.option {
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--stone);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.option:hover {
+  color: var(--juniper);
+  background: var(--juniper-soft);
+}
+
+.active,
+.active:hover {
+  background: var(--juniper);
+  color: var(--white);
+}
+
+@media (max-width: 560px) {
+  .group {
+    border-radius: var(--r-panel);
+    display: flex;
+  }
+
+  .option {
+    flex: 1 1 auto;
+  }
+}

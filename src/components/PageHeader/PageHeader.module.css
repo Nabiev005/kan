@@ -1,0 +1,66 @@
+.header {
+  margin-bottom: 32px;
+}
+
+.photo {
+  position: relative;
+  background-size: cover;
+  background-position: center 40%;
+  color: var(--white);
+}
+
+.photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(20, 52, 38, 0.92) 0%,
+    rgba(20, 52, 38, 0.7) 55%,
+    rgba(20, 52, 38, 0.35) 100%
+  );
+}
+
+.inner {
+  position: relative;
+  padding-top: 44px;
+  padding-bottom: 40px;
+}
+
+.crumbs {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  color: #cfe0d5;
+  margin-bottom: 14px;
+}
+
+.crumbs button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #cfe0d5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.crumbs button:hover {
+  color: var(--white);
+}
+
+.title {
+  font-size: clamp(28px, 4.5vw, 44px);
+  max-width: 20ch;
+}
+
+.intro {
+  margin: 12px 0 0;
+  max-width: 56ch;
+  font-size: 17px;
+  color: #e3eee7;
+}
+
+.actions {
+  margin-top: 22px;
+}

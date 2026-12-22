@@ -1,229 +1,177 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { FaArrowLeft, FaArrowRight, FaSearch } from "react-icons/fa";
+import type {
+  NewsCategory,
+  PortalPage,
+  VillageFilterValue,
+} from "../../types/portal";
+import { ALL_NEWS } from "../../data/mockPortalData";
+import { PageHeader } from "../../components/PageHeader/PageHeader";
+import { VillageFilter } from "../../components/VillageFilter/VillageFilter";
+import { NewsCard } from "../../components/NewsCard/NewsCard";
 import styles from "./NewsPage.module.css";
 
-interface NewsItem {
-  id: number;
-  title: string;
-  description: string;
-  date: string;
-  image: string;
-  category: string;
+interface NewsPageProps {
+  selectedVillage: VillageFilterValue;
+  onSelectVillage: (village: VillageFilterValue) => void;
+  onSelectPage: (page: PortalPage) => void;
 }
 
-const newsData: NewsItem[] = [
-  {
-    id: 1,
-    title: "Кан айылында майрамдык иш-чара өттү",
-    description:
-      "Айылда улуттук майрамга карата концерт жана майрамдык иш-чара өткөрүлдү.",
-    date: "21.12.2026",
-    image: "/images/news-1.jpg",
-    category: "Жаңылыктар",
-  },
-  {
-    id: 2,
-    title: "Жол оңдоо иштери башталды",
-    description: "Айыл ичиндеги негизги жолдорду оңдоо иштери башталды.",
-    date: "19.12.2026",
-    image: "/images/news-2.jpg",
-    category: "Жаңылыктар",
-  },
-  {
-    id: 3,
-    title: "Алма түшүмү жакшы болду",
-    description: "Быйыл айылдагы алма түшүмү өткөн жылга салыштырмалуу жакшы.",
-    date: "17.12.2026",
-    image: "/images/news-3.jpg",
-    category: "Жаңылыктар",
-  },
-  {
-    id: 4,
-    title: "Сатылат: айыл чарба продукциясы",
-    description:
-      "Айыл тургундары үчүн жаңы айыл чарба продукциялары сатылууда.",
-    date: "16.12.2026",
-    image: "/images/news-4.jpg",
-    category: "Объявления",
-  },
-  {
-    id: 5,
-    title: "Спорттук мелдеш өткөрүлөт",
-    description: "Жаштар арасында футбол боюнча спорттук мелдеш уюштурулат.",
-    date: "15.12.2026",
-    image: "/images/news-5.jpg",
-    category: "Мероприятия",
-  },
-  {
-    id: 6,
-    title: "Мектепте билим берүү семинары",
-    description: "Мугалимдер үчүн билим берүү семинары өткөрүлдү.",
-    date: "14.12.2026",
-    image: "/images/news-6.jpg",
-    category: "Мероприятия",
-  },
-  {
-    id: 7,
-    title: "Айылда жаңы спорт аянтчасы ачылды",
-    description: "Айыл жаштары үчүн жаңы спорттук аянтча пайдаланууга берилди.",
-    date: "12.12.2026",
-    image: "/images/news-1.jpg",
-    category: "Жаңылыктар",
-  },
+const CATEGORIES: (NewsCategory | "all")[] = [
+  "all",
+  "Жаңылыктар",
+  "Жарыялар",
+  "Иш-чаралар",
 ];
 
-const categories = ["Бардыгы", "Жаңылыктар", "Объявления", "Мероприятия"];
+const ITEMS_PER_PAGE = 6;
 
-export const NewsPage = () => {
-  const [activeCategory, setActiveCategory] = useState("Бардыгы");
+export function NewsPage({
+  selectedVillage,
+  onSelectVillage,
+  onSelectPage,
+}: NewsPageProps) {
+  const [activeCategory, setActiveCategory] = useState<NewsCategory | "all">("all");
   const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
-  const itemsPerPage = 6;
+  const filteredNews = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return ALL_NEWS.filter((item) => {
+      const matchesCategory =
+        activeCategory === "all" || item.category === activeCategory;
+      const matchesVillage =
+        selectedVillage === "all" || item.village === selectedVillage;
+      const matchesSearch =
+        query.length === 0 ||
+        item.title.toLowerCase().includes(query) ||
+        item.excerpt.toLowerCase().includes(query);
+      return matchesCategory && matchesVillage && matchesSearch;
+    });
+  }, [activeCategory, selectedVillage, search]);
 
-  // Фильтр жана издөө
-  const filteredNews = newsData.filter((item) => {
-    const matchesCategory =
-      activeCategory === "Бардыгы" || item.category === activeCategory;
+  const totalPages = Math.max(1, Math.ceil(filteredNews.length / ITEMS_PER_PAGE));
+  const page = Math.min(currentPage, totalPages);
+  const startIndex = (page - 1) * ITEMS_PER_PAGE;
+  const currentNews = filteredNews.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
-    const matchesSearch = item.title
-      .toLowerCase()
-      .includes(search.toLowerCase());
+  const changePage = (next: number) => {
+    setCurrentPage(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
-    return matchesCategory && matchesSearch;
-  });
-
-  // Пагинация
-  const totalPages = Math.ceil(filteredNews.length / itemsPerPage);
-
-  const startIndex = (currentPage - 1) * itemsPerPage;
-
-  const currentNews = filteredNews.slice(startIndex, startIndex + itemsPerPage);
+  const resetFilters = () => {
+    setActiveCategory("all");
+    setSearch("");
+    onSelectVillage("all");
+    setCurrentPage(1);
+  };
 
   return (
-    <div className={styles.newsPage}>
-      {/* PAGE BANNER */}
-      <section className={styles.banner}>
-        <h1>Жаңылыктар</h1>
+    <div>
+      <PageHeader
+        title="Жаңылыктар"
+        intro="Айыл өкмөтүнүн жарыялары, жамааттын иш-чаралары жана үч айылдын күнүмдүк кабарлары."
+        image="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80"
+        onGoHome={onSelectPage}
+      />
 
-        <p>Башкы бет &gt; Жаңылыктар</p>
-      </section>
+      <div className="wrap">
+        <div className={styles.toolbar}>
+          <div className={styles.tabs} role="tablist" aria-label="Бөлүмдөр">
+            {CATEGORIES.map((category) => (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === category}
+                className={`${styles.tab} ${activeCategory === category ? styles.tabActive : ""}`}
+                onClick={() => {
+                  setActiveCategory(category);
+                  setCurrentPage(1);
+                }}
+              >
+                {category === "all" ? "Баары" : category}
+              </button>
+            ))}
+          </div>
 
-      {/* MAIN CONTENT */}
-      <div className={styles.content}>
-        {/* SIDEBAR */}
-        <aside className={styles.sidebar}>
-          <h2>Бөлүмдөр</h2>
-
-          {categories.map((category) => (
-            <button
-              key={category}
-              type="button"
-              className={
-                activeCategory === category
-                  ? styles.activeCategory
-                  : styles.categoryButton
-              }
-              onClick={() => {
-                setActiveCategory(category);
-                setCurrentPage(1);
-              }}
-            >
-              {category}
-            </button>
-          ))}
-        </aside>
-
-        {/* NEWS SECTION */}
-        <main className={styles.newsContent}>
-          {/* SEARCH */}
-          <div className={styles.searchBox}>
+          <label className={styles.searchBox}>
+            <FaSearch aria-hidden="true" />
+            <span className="visually-hidden">Жаңылыктардан издөө</span>
             <input
-              type="text"
-              placeholder="Жаңылыктарды издөө..."
+              type="search"
+              placeholder="Жаңылыктардан издөө"
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
                 setCurrentPage(1);
               }}
             />
+          </label>
+        </div>
 
-            <button type="button" aria-label="Издөө">
-              <FaSearch aria-hidden="true" />
-            </button>
-          </div>
+        <div className={styles.villageRow}>
+          <VillageFilter
+            value={selectedVillage}
+            onChange={(v) => {
+              onSelectVillage(v);
+              setCurrentPage(1);
+            }}
+          />
+          <span className={styles.count} aria-live="polite">
+            {filteredNews.length} кабар табылды
+          </span>
+        </div>
 
-          {/* NEWS CARDS */}
-          <div className={styles.newsGrid}>
+        {currentNews.length > 0 ? (
+          <div className={styles.grid}>
             {currentNews.map((item) => (
-              <article className={styles.newsCard} key={item.id}>
-                <div className={styles.imageWrapper}>
-                  <img src={item.image} alt={item.title} />
-
-                  <span className={styles.date}>{item.date}</span>
-                </div>
-
-                <div className={styles.cardBody}>
-                  <span className={styles.category}>{item.category}</span>
-
-                  <h3>{item.title}</h3>
-
-                  <p>{item.description}</p>
-
-                  <a href={`/news/${item.id}`}>
-                    <span>Толук маалымат</span>
-                    <FaArrowRight aria-hidden="true" />
-                  </a>
-                </div>
-              </article>
+              <NewsCard key={item.id} item={item} />
             ))}
           </div>
+        ) : (
+          <div className={styles.empty}>
+            <h2>Бул тандоо боюнча кабар жок</h2>
+            <p>Башка сөз менен издеңиз же чыпкаларды тазалаңыз.</p>
+            <button type="button" className={styles.resetBtn} onClick={resetFilters}>
+              Чыпкаларды тазалоо
+            </button>
+          </div>
+        )}
 
-          {/* EMPTY MESSAGE */}
-          {currentNews.length === 0 && (
-            <div className={styles.empty}>
-              <h3>Маалымат табылган жок</h3>
-              <p>Башка сөз менен издеп көрүңүз.</p>
-            </div>
-          )}
-
-          {/* PAGINATION */}
-          {totalPages > 1 && (
-            <div className={styles.pagination}>
+        {totalPages > 1 && (
+          <nav className={styles.pagination} aria-label="Беттер">
+            <button
+              type="button"
+              aria-label="Мурунку бет"
+              disabled={page === 1}
+              onClick={() => changePage(page - 1)}
+            >
+              <FaArrowLeft aria-hidden="true" />
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
               <button
                 type="button"
-                aria-label="Мурунку бет"
-                disabled={currentPage === 1}
-                onClick={() => setCurrentPage(currentPage - 1)}
+                key={n}
+                aria-current={page === n ? "page" : undefined}
+                className={page === n ? styles.activePage : ""}
+                onClick={() => changePage(n)}
               >
-                <FaArrowLeft aria-hidden="true" />
+                {n}
               </button>
-
-              {Array.from({ length: totalPages }, (_, index) => index + 1).map(
-                (page) => (
-                  <button
-                    type="button"
-                    key={page}
-                    className={currentPage === page ? styles.activePage : ""}
-                    onClick={() => setCurrentPage(page)}
-                  >
-                    {page}
-                  </button>
-                ),
-              )}
-
-              <button
-                type="button"
-                aria-label="Кийинки бет"
-                disabled={currentPage === totalPages}
-                onClick={() => setCurrentPage(currentPage + 1)}
-              >
-                <FaArrowRight aria-hidden="true" />
-              </button>
-            </div>
-          )}
-        </main>
+            ))}
+            <button
+              type="button"
+              aria-label="Кийинки бет"
+              disabled={page === totalPages}
+              onClick={() => changePage(page + 1)}
+            >
+              <FaArrowRight aria-hidden="true" />
+            </button>
+          </nav>
+        )}
       </div>
     </div>
   );
-};
+}

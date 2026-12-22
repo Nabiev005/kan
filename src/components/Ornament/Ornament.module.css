@@ -1,0 +1,40 @@
+.band {
+  height: 28px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.band svg {
+  display: block;
+}
+
+.motif {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.juniper {
+  background: var(--juniper);
+}
+
+.juniper .motif {
+  stroke: var(--apricot);
+}
+
+.apricot {
+  background: var(--apricot);
+}
+
+.apricot .motif {
+  stroke: var(--shyrdak);
+}
+
+.light {
+  background: transparent;
+}
+
+.light .motif {
+  stroke: var(--line);
+}

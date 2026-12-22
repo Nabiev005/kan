@@ -1,103 +1,91 @@
 .panel {
-  background: #ffffff;
-  border: 1px solid #e2e8e4;
-  border-radius: 14px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  background: var(--juniper);
+  color: var(--white);
+  border-radius: var(--r-panel);
+  padding: 24px;
 }
 
 .heading {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-  color: #111827;
+  font-size: 19px;
+  margin-bottom: 14px;
 }
 
 .list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
 }
 
 .row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #f0f4f1;
-}
-
-.row:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "badge info"
+    "badge phone";
+  column-gap: 12px;
+  row-gap: 4px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: #edf7f1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  flex-shrink: 0;
+  grid-area: badge;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--apricot);
+  font-size: 17px;
 }
 
 .info {
+  grid-area: info;
   display: flex;
   flex-direction: column;
 }
 
 .label {
-  font-size: 13px;
   font-weight: 600;
-  color: #1f2937;
+}
+
+.hours {
+  font-size: 13px;
+  color: #b9cfc1;
 }
 
 .phone {
-  font-size: 13px;
-  color: #2d6a4f;
+  grid-area: phone;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  color: var(--apricot);
+  font-weight: 700;
+  font-size: 16px;
   text-decoration: none;
-  font-weight: 500;
+}
+
+.phone svg {
+  font-size: 13px;
 }
 
 .phone:hover {
   text-decoration: underline;
 }
 
-.monumentCard {
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid #e2e8e4;
-  aspect-ratio: 16 / 10;
-}
-
-.monumentImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 .allBtn {
   width: 100%;
-  background: #2d6a4f;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-size: 13px;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: var(--r-control);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: var(--white);
   font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
 }
 
 .allBtn:hover {
-  background: #23553f;
+  background: rgba(255, 255, 255, 0.1);
 }

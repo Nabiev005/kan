@@ -84,6 +84,67 @@ export const LATEST_NEWS: NewsItem[] = [
   },
 ];
 
+export const MORE_NEWS: NewsItem[] = [
+  {
+    id: "news-4",
+    title: "Быйылкы өрүк түшүмү өткөн жылдан жогору болду",
+    date: "15.12.2026",
+    category: "Жаңылыктар",
+    excerpt:
+      "Багбандардын айтымында, Кан жана Сары-Талаа бактарында өрүк менен алманын түшүмү өткөн жылга караганда арбын болду.",
+    content:
+      "Түшүмдү сактоо жана сатуу боюнча айыл өкмөтү жергиликтүү базар күндөрүн көбөйтүүнү пландап жатат. Сунуштарды айыл өкмөтүнө жеткирсеңиз болот.",
+    image:
+      "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=900&q=80",
+    village: "sary-talaa",
+    views: 610,
+  },
+  {
+    id: "news-5",
+    title: "Жаштар арасында футбол боюнча айылдар аралык мелдеш",
+    date: "13.12.2026",
+    category: "Иш-чаралар",
+    excerpt:
+      "Кан, Сары-Талаа жана Тунук-Суу командалары мектептин аянтчасында беттешет. Күйөрмандардын баары чакырылат.",
+    content:
+      "Мелдеш ишемби күнү саат 10:00дө башталат. Катышууну каалаган командалар мектептин дене тарбия мугалимине кайрылышы керек.",
+    image:
+      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
+    village: "kan",
+    views: 534,
+  },
+  {
+    id: "news-6",
+    title: "Ичүүчү суу түтүгүн оңдоо: суу убактылуу өчүрүлөт",
+    date: "11.12.2026",
+    category: "Жарыялар",
+    excerpt:
+      "Тунук-Суу айылында 14-декабрда саат 9:00дөн 17:00гө чейин ичүүчү суу берилбейт. Алдын ала суу камдап алыңыздар.",
+    content:
+      "Оңдоо иштерин айылдык суу пайдалануучулар бирикмеси жүргүзөт. Суроолор боюнча байланыштар бөлүмүндөгү номерге чалыңыз.",
+    image:
+      "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80",
+    village: "tunuk-suu",
+    views: 902,
+  },
+  {
+    id: "news-7",
+    title: "Айыл өкмөтүндө тургундар менен ачык жыйын болот",
+    date: "09.12.2026",
+    category: "Жарыялар",
+    excerpt:
+      "Келерки жылдын бюджети, жол жана суу маселелери талкууланат. Ар бир тургун өз сунушун айта алат.",
+    content:
+      "Жыйын айыл өкмөтүнүн залында жекшемби күнү саат 14:00дө өтөт.",
+    image:
+      "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=900&q=80",
+    village: "kan",
+    views: 455,
+  },
+];
+
+export const ALL_NEWS: NewsItem[] = [...LATEST_NEWS, ...MORE_NEWS];
+
 export const MARKET_ITEMS: MarketItem[] = [
   {
     id: "mkt-1",
@@ -119,9 +180,9 @@ export const MARKET_ITEMS: MarketItem[] = [
     price: "1 500 000 сом",
     village: "tunuk-suu",
     date: "18.12.2026",
-    category: "Сельхозтехника",
+    category: "Айыл чарба техникасы",
     image:
-      "https://images.unsplash.com/photo-1592805723127-79f668637120?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1594771804886-a933bb2d609b?auto=format&fit=crop&w=800&q=80",
     phone: "+996555778899",
     whatsapp: "https://wa.me/996555778899",
     description: "Жер айдоо, ташуу жана чарбалык жумуштарга даяр абалда.",
@@ -177,6 +238,8 @@ export const USEFUL_CONTACTS: ContactItem[] = [
     label: "Айыл өкмөтү",
     phone: "+996 700 123 456",
     whatsapp: "https://wa.me/996700123456",
+    kind: "office",
+    hours: "Дүйшөмбү–жума, 8:30–17:30",
     village: "all",
   },
   {
@@ -184,6 +247,8 @@ export const USEFUL_CONTACTS: ContactItem[] = [
     label: "Мектеп",
     phone: "+996 312 987 789",
     whatsapp: "https://wa.me/996312987789",
+    kind: "school",
+    hours: "Дүйшөмбү–ишемби, 8:00–16:00",
     village: "kan",
   },
   {
@@ -191,6 +256,25 @@ export const USEFUL_CONTACTS: ContactItem[] = [
     label: "Оорукана / ФАП",
     phone: "+996 555 987 654",
     whatsapp: "https://wa.me/996555987654",
+    kind: "health",
+    hours: "Күн сайын, 8:00–18:00",
+    village: "all",
+  },
+  {
+    id: "cnt-4",
+    label: "Суу пайдалануучулар бирикмеси",
+    phone: "+996 770 456 123",
+    whatsapp: "https://wa.me/996770456123",
+    kind: "water",
+    hours: "Дүйшөмбү–жума, 9:00–17:00",
+    village: "tunuk-suu",
+  },
+  {
+    id: "cnt-5",
+    label: "Тез жардам",
+    phone: "103",
+    kind: "emergency",
+    hours: "24 саат",
     village: "all",
   },
 ];
@@ -228,3 +312,13 @@ export const VILLAGE_GALLERY: { id: string; title: string; image: string }[] = [
       "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=900&q=80",
   },
 ];
+
+export function formatNumber(value: number): string {
+  return value.toLocaleString("ky-KG").replace(/\u00a0|,/g, " ");
+}
+
+export function todayString(): string {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+}

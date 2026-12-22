@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FaHome, FaMountain, FaUsers } from "react-icons/fa";
-import type { VillageSlug } from "../../types/portal";
+import type { PortalPage, VillageFilterValue } from "../../types/portal";
 import {
   VILLAGES,
   VILLAGE_GALLERY,
@@ -8,8 +8,10 @@ import {
   VILLAGE_HISTORY_TEXT,
   VILLAGE_LABELS,
   VILLAGE_STATS,
+  formatNumber,
 } from "../../data/mockPortalData";
-import { HeroBanner } from "../../components/HeroBanner/HeroBanner";
+import { PageHeader } from "../../components/PageHeader/PageHeader";
+import { VillageFilter } from "../../components/VillageFilter/VillageFilter";
 import styles from "./AboutVillagePage.module.css";
 
 type AboutTab =
@@ -20,21 +22,23 @@ type AboutTab =
   | "gallery";
 
 interface AboutVillagePageProps {
-  selectedVillage: VillageSlug | "all";
-  onSelectVillage: (village: VillageSlug | "all") => void;
+  selectedVillage: VillageFilterValue;
+  onSelectVillage: (village: VillageFilterValue) => void;
+  onSelectPage: (page: PortalPage) => void;
 }
 
 const TABS: { id: AboutTab; label: string }[] = [
   { id: "history", label: "Тарыхы" },
   { id: "geography", label: "Географиясы" },
   { id: "people", label: "Эли" },
-  { id: "landmarks", label: "Достопримечательности" },
+  { id: "landmarks", label: "Көрүнүктүү жерлер" },
   { id: "gallery", label: "Галерея" },
 ];
 
 export function AboutVillagePage({
   selectedVillage,
   onSelectVillage,
+  onSelectPage,
 }: AboutVillagePageProps) {
   const [activeTab, setActiveTab] = useState<AboutTab>("history");
 
@@ -45,8 +49,8 @@ export function AboutVillagePage({
 
   const headingText =
     selectedVillage === "all"
-      ? "Айылдын тарыхы"
-      : `${VILLAGE_LABELS[selectedVillage]} — тарыхы жана маалымат`;
+      ? "Айылдардын тарыхы"
+      : `${VILLAGE_LABELS[selectedVillage]}: тарыхы`;
 
   const renderTabContent = () => {
     switch (activeTab) {
@@ -151,10 +155,15 @@ export function AboutVillagePage({
 
   return (
     <div className={styles.page}>
-      <HeroBanner
-        pageTitle="Айыл тууралуу"
-        breadcrumb="Главная › О селе"
-        backgroundImage={VILLAGE_GALLERY[0].image}
+      <PageHeader
+        title={selectedVillage === "all" ? "Айыл тууралуу" : activeVillageInfo.name}
+        intro={
+          selectedVillage === "all"
+            ? "Кан, Сары-Талаа жана Тунук-Суу: тарыхы, жери, эли жана көрүнүктүү жерлери."
+            : activeVillageInfo.description
+        }
+        image={VILLAGE_GALLERY[0].image}
+        onGoHome={onSelectPage}
       />
 
       <div className={styles.container}>
@@ -174,25 +183,7 @@ export function AboutVillagePage({
             ))}
           </div>
 
-          <div className={styles.villageFilter} aria-label="Айылды тандоо">
-            <button
-              type="button"
-              className={`${styles.villageChip} ${selectedVillage === "all" ? styles.villageActive : ""}`}
-              onClick={() => onSelectVillage("all")}
-            >
-              Баары
-            </button>
-            {VILLAGES.map((v) => (
-              <button
-                key={v.slug}
-                type="button"
-                className={`${styles.villageChip} ${selectedVillage === v.slug ? styles.villageActive : ""}`}
-                onClick={() => onSelectVillage(v.slug)}
-              >
-                {v.name.replace(" айылы", "")}
-              </button>
-            ))}
-          </div>
+          <VillageFilter value={selectedVillage} onChange={onSelectVillage} />
         </div>
 
         <div className={styles.mainGrid}>
@@ -200,7 +191,7 @@ export function AboutVillagePage({
 
           <aside className={styles.sideCol} aria-label="Айылдын көрсөткүчтөрү">
             <div className={styles.statsCard}>
-              <h3 className={styles.statsHeading}>Айылдын көрсөткүчтөрү</h3>
+              <h2 className={styles.statsHeading}>Сандар менен</h2>
 
               <div className={styles.statItem}>
                 <span className={styles.statIcon} aria-hidden="true">
@@ -208,7 +199,7 @@ export function AboutVillagePage({
                 </span>
                 <div>
                   <div className={styles.statValue}>
-                    {VILLAGE_STATS.population.toLocaleString("ru-RU")}
+                    {formatNumber(VILLAGE_STATS.population)}
                   </div>
                   <div className={styles.statLabel}>Эл саны</div>
                 </div>
@@ -220,9 +211,9 @@ export function AboutVillagePage({
                 </span>
                 <div>
                   <div className={styles.statValue}>
-                    {VILLAGE_STATS.households.toLocaleString("ru-RU")}
+                    {formatNumber(VILLAGE_STATS.households)}
                   </div>
-                  <div className={styles.statLabel}>Үй-бүлө</div>
+                  <div className={styles.statLabel}>Түтүн (үй-бүлө)</div>
                 </div>
               </div>
 
@@ -234,16 +225,18 @@ export function AboutVillagePage({
                   <div className={styles.statValue}>
                     {VILLAGE_STATS.elevation}
                   </div>
-                  <div className={styles.statLabel}>Деңиз деңгээли</div>
+                  <div className={styles.statLabel}>Деңиз деңгээлинен бийиктиги</div>
                 </div>
               </div>
             </div>
 
             <blockquote className={styles.quoteCard}>
-              <span className={styles.quoteMark} aria-hidden="true">
-                “
-              </span>
               <p className={styles.quoteText}>{VILLAGE_STATS.quote}</p>
+              {VILLAGE_STATS.quoteAuthor && (
+                <footer className={styles.quoteAuthor}>
+                  {VILLAGE_STATS.quoteAuthor}
+                </footer>
+              )}
             </blockquote>
           </aside>
         </div>

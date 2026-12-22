@@ -1,167 +1,84 @@
-import type { IconType } from "react-icons";
+import type { PortalPage } from "../../types/portal";
+import Kan from "../../assets/images/kan.png";
 import {
-  FaArrowRight,
-  FaBuilding,
-  FaCalendarAlt,
-  FaGraduationCap,
-  FaHospital,
-  FaMountain,
-  FaNewspaper,
-  FaSchool,
-  FaShoppingCart,
-} from "react-icons/fa";
+  ALL_NEWS,
+  LATEST_NEWS,
+  MARKET_ITEMS,
+  USEFUL_CONTACTS,
+} from "../../data/mockPortalData";
+import { HeroBanner } from "../../components/HeroBanner/HeroBanner";
+import { CategoryBar } from "../../components/CategoryBar/CategoryBar";
+import { NewsCard } from "../../components/NewsCard/NewsCard";
+import { UsefulContacts } from "../../components/UsefulContacts/UsefulContacts";
+import { MarketCard } from "../../components/MarketCard/MarketCard";
 import styles from "./HomePage.module.css";
 
-interface NewsPreview {
-  id: number;
-  title: string;
-  date: string;
-  image: string;
+interface HomePageProps {
+  onSelectPage: (page: PortalPage) => void;
 }
 
-interface ContactPreview {
-  id: number;
-  Icon: IconType;
-  title: string;
-  phone: string;
-}
+export function HomePage({ onSelectPage }: HomePageProps) {
+  const latestAnnouncement = ALL_NEWS.find((n) => n.category === "Жарыялар");
 
-interface CategoryPreview {
-  Icon: IconType;
-  title: string;
-}
-
-const news: NewsPreview[] = [
-  {
-    id: 1,
-    title: "Кан айылында жаңы спорттук аянтча ачылды",
-    date: "21.12.2026",
-    image: "/images/news-1.jpg",
-  },
-  {
-    id: 2,
-    title: "Айылда жол оңдоо иштери башталды",
-    date: "19.12.2026",
-    image: "/images/news-2.jpg",
-  },
-  {
-    id: 3,
-    title: "Мектепте жаңы иш-чара өткөрүлдү",
-    date: "18.12.2026",
-    image: "/images/news-3.jpg",
-  },
-];
-
-const contacts: ContactPreview[] = [
-  {
-    id: 1,
-    Icon: FaBuilding,
-    title: "Айыл өкмөтү",
-    phone: "+996 700 123 456",
-  },
-  {
-    id: 2,
-    Icon: FaSchool,
-    title: "Мектеп",
-    phone: "+996 312 123 789",
-  },
-  {
-    id: 3,
-    Icon: FaHospital,
-    title: "Оорукана",
-    phone: "+996 555 987 654",
-  },
-];
-
-const categories: CategoryPreview[] = [
-  { Icon: FaNewspaper, title: "Жаңылыктар" },
-  { Icon: FaShoppingCart, title: "Айыл базар" },
-  { Icon: FaGraduationCap, title: "Билим берүү" },
-  { Icon: FaHospital, title: "Саламаттык" },
-  { Icon: FaMountain, title: "Туризм" },
-];
-
-export const HomePage = () => {
   return (
-    <div className={styles.homePage}>
-      {/* HERO BANNER */}
-      <section className={styles.heroBanner}>
-        <div className={styles.heroContent}>
-          <h1>Кан айылы — биздин жалпы үйүбүз!</h1>
+    <div>
+      <HeroBanner
+        image={Kan}
+        announcement={latestAnnouncement}
+        onAboutClick={() => onSelectPage("about")}
+        onMarketClick={() => onSelectPage("market")}
+        onAnnouncementClick={() => onSelectPage("news")}
+      />
 
-          <p>Жашоо, өнүгүү, келечек — биздин айылда.</p>
+      <CategoryBar onSelectPage={onSelectPage} />
 
-          <button type="button">
-            <span>Айыл тууралуу билүү</span>
-            <FaArrowRight aria-hidden="true" />
-          </button>
-        </div>
-      </section>
-
-      {/* CATEGORY BAR */}
-      <section className={styles.categoryBar}>
-        {categories.map(({ Icon, title }) => (
-          <div className={styles.categoryItem} key={title}>
-            <Icon aria-hidden="true" />
-            <h3>{title}</h3>
+      <div className={`wrap ${styles.mainGrid}`}>
+        <section aria-labelledby="latest-news-title">
+          <div className={styles.sectionHead}>
+            <h2 id="latest-news-title">Айылда эмне жаңылык?</h2>
+            <button
+              type="button"
+              className={styles.textLink}
+              onClick={() => onSelectPage("news")}
+            >
+              Бардык жаңылыктар
+            </button>
           </div>
-        ))}
-      </section>
-
-      {/* MAIN CONTENT */}
-      <main className={styles.mainContent}>
-        {/* LATEST NEWS */}
-        <section className={styles.latestNews}>
-          <div className={styles.sectionHeader}>
-            <h2>Акыркы жаңылыктар</h2>
-            <a href="/news">
-              <span>Баарын көрүү</span>
-              <FaArrowRight aria-hidden="true" />
-            </a>
-          </div>
-
           <div className={styles.newsList}>
-            {news.map((item) => (
-              <article className={styles.newsCard} key={item.id}>
-                <img src={item.image} alt={item.title} />
-
-                <div>
-                  <h3>{item.title}</h3>
-                  <span>
-                    <FaCalendarAlt aria-hidden="true" />
-                    <span>{item.date}</span>
-                  </span>
-                  <p>
-                    Айылдагы акыркы жаңылыктар жана маанилүү окуялар тууралуу
-                    маалымат.
-                  </p>
-                </div>
-              </article>
+            {LATEST_NEWS.map((item) => (
+              <NewsCard key={item.id} item={item} layout="row" />
             ))}
           </div>
         </section>
 
-        {/* USEFUL CONTACTS */}
-        <aside className={styles.usefulContacts}>
-          <h2>Пайдалуу байланыштар</h2>
+        <UsefulContacts
+          contacts={USEFUL_CONTACTS.slice(0, 3)}
+          onAllContactsClick={() => onSelectPage("contacts")}
+        />
+      </div>
 
-          {contacts.map(({ id, Icon, title, phone }) => (
-            <div className={styles.contactItem} key={id}>
-              <Icon aria-hidden="true" />
-
-              <div>
-                <h3>{title}</h3>
-                <p>{phone}</p>
-              </div>
-            </div>
-          ))}
-
-          <button type="button">
-            <span>Бардык байланыштар</span>
-            <FaArrowRight aria-hidden="true" />
+      <section className={`wrap ${styles.market}`} aria-labelledby="market-title">
+        <div className={styles.sectionHead}>
+          <div>
+            <h2 id="market-title">Айыл базардагы жаңы жарнамалар</h2>
+            <p className={styles.sectionIntro}>
+              Коңшулар сатып жаткан мал, түшүм жана кызматтар.
+            </p>
+          </div>
+          <button
+            type="button"
+            className={styles.textLink}
+            onClick={() => onSelectPage("market")}
+          >
+            Базарга өтүү
           </button>
-        </aside>
-      </main>
+        </div>
+        <div className={styles.marketGrid}>
+          {MARKET_ITEMS.slice(0, 4).map((item) => (
+            <MarketCard key={item.id} item={item} compact />
+          ))}
+        </div>
+      </section>
     </div>
   );
-};
+}

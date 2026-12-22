@@ -1,10 +1,9 @@
 import type { IconType } from "react-icons";
 import {
   FaBullhorn,
-  FaGraduationCap,
   FaMountain,
-  FaPlus,
-  FaShoppingCart,
+  FaPhoneAlt,
+  FaStore,
 } from "react-icons/fa";
 import type { PortalPage } from "../../types/portal";
 import styles from "./CategoryBar.module.css";
@@ -26,60 +25,54 @@ const SHORTCUTS: CategoryShortcut[] = [
     id: "cat-news",
     Icon: FaBullhorn,
     title: "Жаңылыктар",
-    subtitle: "Акыркы кабарлар",
+    subtitle: "Жарыялар жана иш-чаралар",
     targetPage: "news",
   },
   {
     id: "cat-market",
-    Icon: FaShoppingCart,
+    Icon: FaStore,
     title: "Айыл базар",
-    subtitle: "Сатып алуу/сатуу",
+    subtitle: "Мал, түшүм, техника, жумуш",
     targetPage: "market",
   },
   {
-    id: "cat-edu",
-    Icon: FaGraduationCap,
-    title: "Билим берүү",
-    subtitle: "Мектеп, Бала бакча",
-    targetPage: "about",
+    id: "cat-contacts",
+    Icon: FaPhoneAlt,
+    title: "Байланыштар",
+    subtitle: "Айыл өкмөтү, мектеп, ФАП",
+    targetPage: "contacts",
   },
   {
-    id: "cat-health",
-    Icon: FaPlus,
-    title: "Саламаттык",
-    subtitle: "Медицина кызматтары",
-    targetPage: "home",
-  },
-  {
-    id: "cat-tourism",
+    id: "cat-about",
     Icon: FaMountain,
-    title: "Туризм",
-    subtitle: "Көркөм жерлер",
+    title: "Айыл тууралуу",
+    subtitle: "Тарыхы, жери, эли",
     targetPage: "about",
   },
 ];
 
 export function CategoryBar({ onSelectPage }: CategoryBarProps) {
   return (
-    <section className={styles.wrapper} aria-label="Тез өтүү бөлүмдөрү">
-      <div className={styles.grid}>
+    <nav className={`wrap ${styles.wrapper}`} aria-label="Тез өтүү">
+      <ul className={styles.list}>
         {SHORTCUTS.map(({ id, Icon, title, subtitle, targetPage }) => (
-          <button
-            key={id}
-            type="button"
-            className={styles.card}
-            onClick={() => onSelectPage(targetPage)}
-          >
-            <span className={styles.iconBox} aria-hidden="true">
-              <Icon />
-            </span>
-            <span className={styles.textGroup}>
-              <span className={styles.title}>{title}</span>
-              <span className={styles.subtitle}>{subtitle}</span>
-            </span>
-          </button>
+          <li key={id}>
+            <button
+              type="button"
+              className={styles.item}
+              onClick={() => onSelectPage(targetPage)}
+            >
+              <span className={styles.icon} aria-hidden="true">
+                <Icon />
+              </span>
+              <span className={styles.text}>
+                <span className={styles.title}>{title}</span>
+                <span className={styles.subtitle}>{subtitle}</span>
+              </span>
+            </button>
+          </li>
         ))}
-      </div>
-    </section>
+      </ul>
+    </nav>
   );
 }

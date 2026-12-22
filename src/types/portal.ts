@@ -1,15 +1,19 @@
 export type VillageSlug = "kan" | "sary-talaa" | "tunuk-suu";
 
+export type VillageFilterValue = VillageSlug | "all";
+
 export type NewsCategory = "Жаңылыктар" | "Жарыялар" | "Иш-чаралар";
 
 export type MarketCategory =
   | "Мал-жандык"
   | "Айыл чарба өнүмдөрү"
-  | "Сельхозтехника"
+  | "Айыл чарба техникасы"
   | "Кыймылсыз мүлк"
   | "Жумуш жана кызмат";
 
-export type PortalPage = "home" | "news" | "about" | "market";
+export type PortalPage = "home" | "news" | "about" | "market" | "contacts";
+
+export type ContactKind = "office" | "school" | "health" | "water" | "emergency";
 
 export interface VillageInfo {
   slug: VillageSlug;
@@ -48,8 +52,10 @@ export interface ContactItem {
   id: string;
   label: string;
   phone: string;
+  kind: ContactKind;
+  hours?: string;
   whatsapp?: string;
-  village?: VillageSlug | "all";
+  village?: VillageFilterValue;
 }
 
 export interface VillageStats {

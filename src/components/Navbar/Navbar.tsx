@@ -1,86 +1,144 @@
-import { useState } from "react";
-import { FaChevronDown, FaMountain, FaSearch } from "react-icons/fa";
-import type { PortalPage, VillageSlug } from "../../types/portal";
+import { useEffect, useRef, useState } from "react";
+import { FaBars, FaChevronDown, FaPlus, FaTimes } from "react-icons/fa";
+import type {
+  PortalPage,
+  VillageFilterValue,
+  VillageSlug,
+} from "../../types/portal";
 import { VILLAGES } from "../../data/mockPortalData";
 import styles from "./Navbar.module.css";
 
 interface NavbarProps {
   activePage: PortalPage;
-  selectedVillage: VillageSlug | "all";
+  selectedVillage: VillageFilterValue;
   onSelectPage: (page: PortalPage) => void;
-  onSelectVillage: (village: VillageSlug | "all") => void;
-  onSearchClick?: () => void;
+  onSelectVillage: (village: VillageFilterValue) => void;
+  onPostAd: () => void;
 }
+
+const LINKS: { page: PortalPage; label: string }[] = [
+  { page: "home", label: "Башкы бет" },
+  { page: "news", label: "Жаңылыктар" },
+  { page: "market", label: "Айыл базар" },
+  { page: "contacts", label: "Байланыштар" },
+];
 
 export function Navbar({
   activePage,
   selectedVillage,
   onSelectPage,
   onSelectVillage,
-  onSearchClick,
+  onPostAd,
 }: NavbarProps) {
-  const [lang, setLang] = useState<"KG" | "RU">("KG");
   const [villagesOpen, setVillagesOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!villagesOpen) return;
+
+    const handleClick = (e: MouseEvent) => {
+      if (!dropdownRef.current?.contains(e.target as Node)) {
+        setVillagesOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setVillagesOpen(false);
+    };
+
+    document.addEventListener("mousedown", handleClick);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleClick);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [villagesOpen]);
+
+  const go = (page: PortalPage) => {
+    onSelectPage(page);
+    setMenuOpen(false);
+    setVillagesOpen(false);
+  };
+
+  const goVillage = (village: VillageSlug | "all") => {
+    onSelectVillage(village);
+    go("about");
+  };
 
   return (
     <header className={styles.navbar}>
-      <div className={styles.inner}>
-        <button
-          type="button"
-          className={styles.brand}
-          onClick={() => {
-            onSelectPage("home");
-            setVillagesOpen(false);
-          }}
-        >
-          <FaMountain className={styles.logoMark} aria-hidden="true" />
+      <div className={`wrap ${styles.inner}`}>
+        <button type="button" className={styles.brand} onClick={() => go("home")}>
+          <span className={styles.logoMark} aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="40" height="40">
+              <circle cx="20" cy="20" r="19" fill="#1F4D3A" />
+              <path
+                d="M6 29 L15 15 L20 22 L25 13 L34 29 Z"
+                fill="#E8A33D"
+              />
+              <path d="M22 17 L25 13 L28 18 Z" fill="#fff" />
+            </svg>
+          </span>
           <span className={styles.brandText}>
             <span className={styles.brandTitle}>Кан айылы</span>
-            <span className={styles.brandSubtitle}>Smart Village</span>
+            <span className={styles.brandSubtitle}>Алтын-Бешик аймагы</span>
           </span>
         </button>
 
-        <nav className={styles.navLinks} aria-label="Негизги навигация">
+        <button
+          type="button"
+          className={styles.menuToggle}
+          aria-expanded={menuOpen}
+          aria-controls="main-nav"
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          {menuOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
+          <span className="visually-hidden">Менюну ачуу</span>
+        </button>
+
+        <nav
+          id="main-nav"
+          className={`${styles.nav} ${menuOpen ? styles.navOpen : ""}`}
+          aria-label="Негизги меню"
+        >
           <button
             type="button"
             className={`${styles.navLink} ${activePage === "home" ? styles.active : ""}`}
-            onClick={() => onSelectPage("home")}
+            aria-current={activePage === "home" ? "page" : undefined}
+            onClick={() => go("home")}
           >
-            Главная
+            Башкы бет
           </button>
 
-          <div className={styles.dropdownWrap}>
+          <div className={styles.dropdownWrap} ref={dropdownRef}>
             <button
               type="button"
               className={`${styles.navLink} ${activePage === "about" ? styles.active : ""}`}
+              aria-expanded={villagesOpen}
+              aria-haspopup="true"
               onClick={() => setVillagesOpen((prev) => !prev)}
             >
-              <span>О селе / Айылдар</span>
-              <FaChevronDown className={styles.caretIcon} aria-hidden="true" />
+              <span>Айыл тууралуу</span>
+              <FaChevronDown
+                className={`${styles.caret} ${villagesOpen ? styles.caretOpen : ""}`}
+                aria-hidden="true"
+              />
             </button>
             {villagesOpen && (
               <div className={styles.dropdownMenu}>
                 <button
                   type="button"
                   className={`${styles.dropdownItem} ${selectedVillage === "all" ? styles.selected : ""}`}
-                  onClick={() => {
-                    onSelectVillage("all");
-                    onSelectPage("about");
-                    setVillagesOpen(false);
-                  }}
+                  onClick={() => goVillage("all")}
                 >
-                  Баары (Кан, Сары-Талаа, Тунук-Суу)
+                  Үч айыл тең
                 </button>
                 {VILLAGES.map((v) => (
                   <button
                     key={v.slug}
                     type="button"
                     className={`${styles.dropdownItem} ${selectedVillage === v.slug ? styles.selected : ""}`}
-                    onClick={() => {
-                      onSelectVillage(v.slug);
-                      onSelectPage("about");
-                      setVillagesOpen(false);
-                    }}
+                    onClick={() => goVillage(v.slug)}
                   >
                     {v.name}
                   </button>
@@ -89,74 +147,31 @@ export function Navbar({
             )}
           </div>
 
-          <button
-            type="button"
-            className={`${styles.navLink} ${activePage === "news" ? styles.active : ""}`}
-            onClick={() => onSelectPage("news")}
-          >
-            Новости
-          </button>
+          {LINKS.slice(1).map((link) => (
+            <button
+              key={link.page}
+              type="button"
+              className={`${styles.navLink} ${activePage === link.page ? styles.active : ""}`}
+              aria-current={activePage === link.page ? "page" : undefined}
+              onClick={() => go(link.page)}
+            >
+              {link.label}
+            </button>
+          ))}
 
           <button
             type="button"
-            className={styles.navLink}
-            onClick={() => onSelectPage("about")}
+            className={styles.postBtn}
+            onClick={() => {
+              onPostAd();
+              setMenuOpen(false);
+              setVillagesOpen(false);
+            }}
           >
-            Администрация
-          </button>
-
-          <button
-            type="button"
-            className={`${styles.navLink} ${activePage === "market" ? styles.active : ""}`}
-            onClick={() => onSelectPage("market")}
-          >
-            Услуги
-          </button>
-
-          <button
-            type="button"
-            className={styles.navLink}
-            onClick={() => onSelectPage("about")}
-          >
-            Туризм
-          </button>
-
-          <button
-            type="button"
-            className={styles.navLink}
-            onClick={() => onSelectPage("home")}
-          >
-            Контакты
+            <FaPlus aria-hidden="true" />
+            <span>Жарнама берүү</span>
           </button>
         </nav>
-
-        <div className={styles.actions}>
-          <div className={styles.langSwitch}>
-            <button
-              type="button"
-              className={`${styles.langBtn} ${lang === "KG" ? styles.langActive : ""}`}
-              onClick={() => setLang("KG")}
-            >
-              KG
-            </button>
-            <button
-              type="button"
-              className={`${styles.langBtn} ${lang === "RU" ? styles.langActive : ""}`}
-              onClick={() => setLang("RU")}
-            >
-              RU
-            </button>
-          </div>
-
-          <button
-            type="button"
-            className={styles.searchBtn}
-            aria-label="Издөө"
-            onClick={onSearchClick}
-          >
-            <FaSearch aria-hidden="true" />
-          </button>
-        </div>
       </div>
     </header>
   );

@@ -1,30 +1,41 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import type { IconType } from "react-icons";
 import {
   FaAppleAlt,
   FaBriefcase,
-  FaFolderOpen,
-  FaHorse,
   FaHome,
+  FaHorse,
+  FaLayerGroup,
   FaPlus,
   FaSearch,
   FaTimes,
   FaTractor,
 } from "react-icons/fa";
-import type { MarketCategory, MarketItem, VillageSlug } from "../../types/portal";
-import { MARKET_ITEMS, VILLAGES } from "../../data/mockPortalData";
+import type {
+  MarketCategory,
+  MarketItem,
+  PortalPage,
+  VillageFilterValue,
+  VillageSlug,
+} from "../../types/portal";
+import { MARKET_ITEMS, VILLAGES, todayString } from "../../data/mockPortalData";
 import { MarketCard } from "../../components/MarketCard/MarketCard";
+import { PageHeader } from "../../components/PageHeader/PageHeader";
+import { VillageFilter } from "../../components/VillageFilter/VillageFilter";
 import styles from "./MarketPage.module.css";
 
 interface MarketPageProps {
-  selectedVillage: VillageSlug | "all";
-  onSelectVillage: (village: VillageSlug | "all") => void;
+  selectedVillage: VillageFilterValue;
+  onSelectVillage: (village: VillageFilterValue) => void;
+  onSelectPage: (page: PortalPage) => void;
+  isFormOpen: boolean;
+  onFormOpenChange: (open: boolean) => void;
 }
 
 const CATEGORIES: MarketCategory[] = [
   "Мал-жандык",
   "Айыл чарба өнүмдөрү",
-  "Сельхозтехника",
+  "Айыл чарба техникасы",
   "Кыймылсыз мүлк",
   "Жумуш жана кызмат",
 ];
@@ -32,24 +43,37 @@ const CATEGORIES: MarketCategory[] = [
 const CATEGORY_ICONS: Record<MarketCategory, IconType> = {
   "Мал-жандык": FaHorse,
   "Айыл чарба өнүмдөрү": FaAppleAlt,
-  Сельхозтехника: FaTractor,
+  "Айыл чарба техникасы": FaTractor,
   "Кыймылсыз мүлк": FaHome,
   "Жумуш жана кызмат": FaBriefcase,
 };
 
-const PASTURE_BG =
-  "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80";
+const CATEGORY_IMAGES: Record<MarketCategory, string> = {
+  "Мал-жандык":
+    "https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=800&q=80",
+  "Айыл чарба өнүмдөрү":
+    "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=800&q=80",
+  "Айыл чарба техникасы":
+    "https://images.unsplash.com/photo-1594771804886-a933bb2d609b?auto=format&fit=crop&w=800&q=80",
+  "Кыймылсыз мүлк":
+    "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80",
+  "Жумуш жана кызмат":
+    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80",
+};
+
+const PHONE_PATTERN = /^996\d{9}$/;
 
 export function MarketPage({
   selectedVillage,
   onSelectVillage,
+  onSelectPage,
+  isFormOpen,
+  onFormOpenChange,
 }: MarketPageProps) {
   const [items, setItems] = useState<MarketItem[]>(MARKET_ITEMS);
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<MarketCategory | "all">(
-    "all"
-  );
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState<MarketCategory | "all">("all");
+  const [justPosted, setJustPosted] = useState(false);
 
   const [newTitle, setNewTitle] = useState("");
   const [newPrice, setNewPrice] = useState("");
@@ -57,218 +81,255 @@ export function MarketPage({
     selectedVillage === "all" ? "kan" : selectedVillage
   );
   const [newCategory, setNewCategory] = useState<MarketCategory>("Мал-жандык");
-  const [newPhone, setNewPhone] = useState("+996700000000");
+  const [newPhone, setNewPhone] = useState("+996 ");
+  const [newDescription, setNewDescription] = useState("");
+  const [phoneError, setPhoneError] = useState("");
 
   const filteredItems = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
     return items.filter((item) => {
-      const matchesVillage =
-        selectedVillage === "all" || item.village === selectedVillage;
-      const matchesCategory =
-        selectedCategory === "all" || item.category === selectedCategory;
-      const query = searchQuery.trim().toLowerCase();
+      const matchesVillage = selectedVillage === "all" || item.village === selectedVillage;
+      const matchesCategory = selectedCategory === "all" || item.category === selectedCategory;
       const matchesSearch =
         query.length === 0 ||
         item.title.toLowerCase().includes(query) ||
         item.price.toLowerCase().includes(query) ||
         (item.description ?? "").toLowerCase().includes(query);
-
       return matchesVillage && matchesCategory && matchesSearch;
     });
   }, [items, selectedVillage, selectedCategory, searchQuery]);
 
+  const categoryCounts = useMemo(() => {
+    const counts = new Map<MarketCategory | "all", number>();
+    const inVillage = items.filter(
+      (i) => selectedVillage === "all" || i.village === selectedVillage
+    );
+    counts.set("all", inVillage.length);
+    for (const c of CATEGORIES) {
+      counts.set(c, inVillage.filter((i) => i.category === c).length);
+    }
+    return counts;
+  }, [items, selectedVillage]);
+
   const handleToggleFavorite = (id: string) => {
     setItems((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, isFavorite: !item.isFavorite } : item
-      )
+      prev.map((item) => (item.id === id ? { ...item, isFavorite: !item.isFavorite } : item))
     );
   };
 
-  const handleAddAd = (e: React.FormEvent) => {
+  const resetForm = () => {
+    setNewTitle("");
+    setNewPrice("");
+    setNewPhone("+996 ");
+    setNewDescription("");
+    setPhoneError("");
+  };
+
+  const handleAddAd = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!newTitle.trim() || !newPrice.trim()) return;
 
-    const cleanPhone = newPhone.replace(/[^\d]/g, "") || "996700000000";
-    const today = new Date().toLocaleDateString("ru-RU").replace(/\//g, ".");
+    const cleanPhone = newPhone.replace(/\D/g, "");
+    if (!PHONE_PATTERN.test(cleanPhone)) {
+      setPhoneError("Номерди толук жазыңыз: +996 жана 9 сан, мисалы +996 700 123 456");
+      return;
+    }
 
     const created: MarketItem = {
       id: `mkt-${Date.now()}`,
       title: newTitle.trim(),
       price: newPrice.trim(),
       village: newVillage,
-      date: today,
+      date: todayString(),
       category: newCategory,
-      image:
-        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+      image: CATEGORY_IMAGES[newCategory],
       phone: `+${cleanPhone}`,
       whatsapp: `https://wa.me/${cleanPhone}`,
+      description: newDescription.trim() || undefined,
       isFavorite: false,
     };
 
     setItems((prev) => [created, ...prev]);
-    setNewTitle("");
-    setNewPrice("");
-    setIsFormOpen(false);
+    setSelectedCategory("all");
+    setSearchQuery("");
+    onSelectVillage("all");
+    resetForm();
+    onFormOpenChange(false);
+    setJustPosted(true);
+  };
+
+  const openForm = () => {
+    setJustPosted(false);
+    if (selectedVillage !== "all") setNewVillage(selectedVillage);
+    onFormOpenChange(true);
   };
 
   return (
-    <div className={styles.page}>
-      <section
-        className={styles.banner}
-        style={{ backgroundImage: `url(${PASTURE_BG})` }}
+    <div>
+      <PageHeader
+        title="Айыл базар"
+        intro="Мал, түшүм, техника, үй-жай жана жумуш. Сатуучуга түз чалып же WhatsApp аркылуу жазып сүйлөшөсүз."
+        image="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80"
+        onGoHome={onSelectPage}
       >
-        <div className={styles.bannerOverlay} />
-        <div className={styles.bannerInner}>
-          <div className={styles.bannerTop}>
-            <div>
-              <h1 className={styles.bannerTitle}>Айыл Базар</h1>
-              <p className={styles.bannerSubtitle}>
-                Сатып ал, сат, алмаштыр! — Кан, Сары-Талаа жана Тунук-Суу
-              </p>
-            </div>
-
-            <button
-              type="button"
-              className={styles.addBtn}
-              onClick={() => setIsFormOpen((prev) => !prev)}
-            >
-              {isFormOpen ? (
-                <>
-                  <FaTimes aria-hidden="true" />
-                  <span>Жабуу</span>
-                </>
-              ) : (
-                <>
-                  <FaPlus aria-hidden="true" />
-                  <span>Жарнама берүү</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          <form
-            className={styles.searchBox}
-            onSubmit={(e) => e.preventDefault()}
-          >
-            <FaSearch className={styles.searchIcon} aria-hidden="true" />
+        <div className={styles.headerActions}>
+          <label className={styles.searchBox}>
+            <FaSearch aria-hidden="true" />
+            <span className="visually-hidden">Базардан издөө</span>
             <input
-              type="text"
-              className={styles.searchInput}
-              placeholder="Издөө... (мисалы: уй, алма, техника)"
+              type="search"
+              placeholder="Эмне издеп жатасыз? Уй, алма, трактор..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            <button type="submit" className={styles.searchBtn}>
-              Издөө
-            </button>
-          </form>
+          </label>
+          <button
+            type="button"
+            className={styles.addBtn}
+            aria-expanded={isFormOpen}
+            onClick={() => (isFormOpen ? onFormOpenChange(false) : openForm())}
+          >
+            {isFormOpen ? <FaTimes aria-hidden="true" /> : <FaPlus aria-hidden="true" />}
+            <span>{isFormOpen ? "Жабуу" : "Жарнама берүү"}</span>
+          </button>
         </div>
-      </section>
+      </PageHeader>
 
-      <div className={styles.container}>
+      <div className="wrap">
+        {justPosted && (
+          <div className={styles.success} role="status">
+            Жарнамаңыз жарыяланды. Ал тизменин башында турат.
+            <button type="button" onClick={() => setJustPosted(false)} aria-label="Жабуу">
+              <FaTimes aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
         {isFormOpen && (
           <form className={styles.postForm} onSubmit={handleAddAd}>
-            <h2 className={styles.formTitle}>Жаңы жарнама кошуу</h2>
+            <h2 className={styles.formTitle}>Жаңы жарнама</h2>
             <div className={styles.formGrid}>
-              <input
-                type="text"
-                className={styles.input}
-                placeholder="Аталышы (мисалы: Сүттүү уй)"
-                value={newTitle}
-                onChange={(e) => setNewTitle(e.target.value)}
-                required
-              />
-              <input
-                type="text"
-                className={styles.input}
-                placeholder="Баасы (мисалы: 120 000 сом)"
-                value={newPrice}
-                onChange={(e) => setNewPrice(e.target.value)}
-                required
-              />
-              <select
-                className={styles.select}
-                value={newVillage}
-                onChange={(e) => setNewVillage(e.target.value as VillageSlug)}
-              >
-                {VILLAGES.map((v) => (
-                  <option key={v.slug} value={v.slug}>
-                    {v.name}
-                  </option>
-                ))}
-              </select>
-              <select
-                className={styles.select}
-                value={newCategory}
-                onChange={(e) =>
-                  setNewCategory(e.target.value as MarketCategory)
-                }
-              >
-                {CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
-              <input
-                type="text"
-                className={styles.input}
-                placeholder="WhatsApp / Телефон (+996...)"
-                value={newPhone}
-                onChange={(e) => setNewPhone(e.target.value)}
-              />
+              <label className={styles.field}>
+                <span>Эмне сатасыз?</span>
+                <input
+                  type="text"
+                  placeholder="Мисалы: сүттүү уй"
+                  value={newTitle}
+                  onChange={(e) => setNewTitle(e.target.value)}
+                  required
+                />
+              </label>
+              <label className={styles.field}>
+                <span>Баасы</span>
+                <input
+                  type="text"
+                  placeholder="Мисалы: 120 000 сом"
+                  value={newPrice}
+                  onChange={(e) => setNewPrice(e.target.value)}
+                  required
+                />
+              </label>
+              <label className={styles.field}>
+                <span>Айыл</span>
+                <select
+                  value={newVillage}
+                  onChange={(e) => setNewVillage(e.target.value as VillageSlug)}
+                >
+                  {VILLAGES.map((v) => (
+                    <option key={v.slug} value={v.slug}>
+                      {v.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className={styles.field}>
+                <span>Категория</span>
+                <select
+                  value={newCategory}
+                  onChange={(e) => setNewCategory(e.target.value as MarketCategory)}
+                >
+                  {CATEGORIES.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className={styles.field}>
+                <span>Телефон же WhatsApp</span>
+                <input
+                  type="tel"
+                  inputMode="tel"
+                  placeholder="+996 700 123 456"
+                  value={newPhone}
+                  aria-invalid={Boolean(phoneError)}
+                  aria-describedby={phoneError ? "phone-error" : undefined}
+                  onChange={(e) => {
+                    setNewPhone(e.target.value);
+                    setPhoneError("");
+                  }}
+                  required
+                />
+                {phoneError && (
+                  <small id="phone-error" className={styles.error}>
+                    {phoneError}
+                  </small>
+                )}
+              </label>
+              <label className={`${styles.field} ${styles.fieldWide}`}>
+                <span>Кошумча маалымат (милдеттүү эмес)</span>
+                <textarea
+                  rows={3}
+                  placeholder="Абалы, жашы, саны, кайдан алып кетсе болот..."
+                  value={newDescription}
+                  onChange={(e) => setNewDescription(e.target.value)}
+                />
+              </label>
+            </div>
+            <div className={styles.formActions}>
               <button type="submit" className={styles.submitBtn}>
-                Жарыялоо
+                Жарнаманы жарыялоо
+              </button>
+              <button
+                type="button"
+                className={styles.cancelBtn}
+                onClick={() => {
+                  resetForm();
+                  onFormOpenChange(false);
+                }}
+              >
+                Жокко чыгаруу
               </button>
             </div>
           </form>
         )}
 
-        <div className={styles.villageBar} aria-label="Айыл боюнча чыпкалоо">
-          <button
-            type="button"
-            className={`${styles.villagePill} ${selectedVillage === "all" ? styles.villagePillActive : ""}`}
-            onClick={() => onSelectVillage("all")}
-          >
-            Бардык айылдар
-          </button>
-          {VILLAGES.map((v) => (
-            <button
-              key={v.slug}
-              type="button"
-              className={`${styles.villagePill} ${selectedVillage === v.slug ? styles.villagePillActive : ""}`}
-              onClick={() => onSelectVillage(v.slug)}
-            >
-              {v.name}
-            </button>
-          ))}
+        <div className={styles.villageRow}>
+          <VillageFilter value={selectedVillage} onChange={onSelectVillage} />
+          <span className={styles.count} aria-live="polite">
+            {filteredItems.length} жарнама
+          </span>
         </div>
 
         <div className={styles.layout}>
-          <aside className={styles.sidebar} aria-label="Категориялар">
-            <h2 className={styles.sidebarTitle}>Категориялар</h2>
+          <aside className={styles.sidebar} aria-labelledby="market-cats">
+            <h2 id="market-cats" className={styles.sidebarTitle}>
+              Категориялар
+            </h2>
             <ul className={styles.categoryList}>
-              <li>
-                <button
-                  type="button"
-                  className={`${styles.categoryBtn} ${selectedCategory === "all" ? styles.categoryActive : ""}`}
-                  onClick={() => setSelectedCategory("all")}
-                >
-                  <FaFolderOpen aria-hidden="true" />
-                  <span>Бардык категориялар</span>
-                </button>
-              </li>
-              {CATEGORIES.map((category) => {
-                const CategoryIcon = CATEGORY_ICONS[category];
+              {(["all", ...CATEGORIES] as const).map((category) => {
+                const Icon = category === "all" ? FaLayerGroup : CATEGORY_ICONS[category];
                 return (
                   <li key={category}>
                     <button
                       type="button"
+                      aria-pressed={selectedCategory === category}
                       className={`${styles.categoryBtn} ${selectedCategory === category ? styles.categoryActive : ""}`}
                       onClick={() => setSelectedCategory(category)}
                     >
-                      <CategoryIcon aria-hidden="true" />
-                      <span>{category}</span>
+                      <Icon aria-hidden="true" />
+                      <span>{category === "all" ? "Баары" : category}</span>
+                      <span className={styles.catCount}>{categoryCounts.get(category) ?? 0}</span>
                     </button>
                   </li>
                 );
@@ -276,36 +337,36 @@ export function MarketPage({
             </ul>
           </aside>
 
-          <main className={styles.catalog}>
+          <section className={styles.catalog} aria-label="Жарнамалар">
             {filteredItems.length === 0 ? (
               <div className={styles.emptyBox}>
-                <p className={styles.emptyText}>
-                  Тандалган фильтр боюнча жарнамалар табылган жок.
-                </p>
-                <button
-                  type="button"
-                  className={styles.resetBtn}
-                  onClick={() => {
-                    setSelectedCategory("all");
-                    onSelectVillage("all");
-                    setSearchQuery("");
-                  }}
-                >
-                  Чыпканы тазалоо
-                </button>
+                <h2>Азырынча мындай жарнама жок</h2>
+                <p>Чыпкаларды тазалаңыз же биринчи болуп өз жарнамаңызды бериңиз.</p>
+                <div className={styles.emptyActions}>
+                  <button
+                    type="button"
+                    className={styles.resetBtn}
+                    onClick={() => {
+                      setSelectedCategory("all");
+                      onSelectVillage("all");
+                      setSearchQuery("");
+                    }}
+                  >
+                    Чыпкаларды тазалоо
+                  </button>
+                  <button type="button" className={styles.cancelBtn} onClick={openForm}>
+                    Жарнама берүү
+                  </button>
+                </div>
               </div>
             ) : (
               <div className={styles.grid}>
                 {filteredItems.map((item) => (
-                  <MarketCard
-                    key={item.id}
-                    item={item}
-                    onToggleFavorite={handleToggleFavorite}
-                  />
+                  <MarketCard key={item.id} item={item} onToggleFavorite={handleToggleFavorite} />
                 ))}
               </div>
             )}
-          </main>
+          </section>
         </div>
       </div>
     </div>
