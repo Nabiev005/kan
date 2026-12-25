@@ -1,7 +1,11 @@
+import { useEffect } from "react";
 import { FaMapMarkerAlt, FaPhoneAlt, FaUser, FaWhatsapp } from "react-icons/fa";
 import type { MarketItem } from "../../types/portal";
 import { VILLAGE_LABELS } from "../../data/mockPortalData";
+import { usePortal } from "../../store/portalContext";
+import { PATHS } from "../../appRouter/paths";
 import { Modal } from "../Modal/Modal";
+import { ShareButton } from "../ShareButton/ShareButton";
 import styles from "./MarketDetail.module.css";
 
 interface MarketDetailProps {
@@ -10,6 +14,12 @@ interface MarketDetailProps {
 }
 
 export function MarketDetail({ item, onClose }: MarketDetailProps) {
+  const { countMarketView } = usePortal();
+
+  useEffect(() => {
+    countMarketView(item.id);
+  }, [countMarketView, item.id]);
+
   const waText = encodeURIComponent(
     `Саламатсызбы! Айыл базардагы "${item.title}" жарнамаңыз боюнча жазып жатам.`
   );
@@ -20,8 +30,7 @@ export function MarketDetail({ item, onClose }: MarketDetailProps) {
       title={item.category}
       onClose={onClose}
       footer={
-        item.phone || waLink ? (
-          <div className={styles.footer}>
+        <div className={styles.footer}>
             {item.phone && (
               <a className={styles.call} href={`tel:${item.phone}`}>
                 <FaPhoneAlt aria-hidden="true" />
@@ -36,15 +45,20 @@ export function MarketDetail({ item, onClose }: MarketDetailProps) {
                 rel="noopener noreferrer"
               >
                 <FaWhatsapp aria-hidden="true" />
-                <span>WhatsApp</span>
+                <span>Сатуучуга жазуу</span>
               </a>
             )}
+            <ShareButton
+              compact
+              label="Жарнаманы WhatsApp'ка жөнөтүү"
+              text={`${item.title}, ${item.price}`}
+              path={`${PATHS.market}?open=${item.id}`}
+            />
           </div>
-        ) : undefined
       }
     >
       <figure className={styles.figure}>
-        <img src={item.image} alt={item.title} className={styles.image} />
+        <img src={item.image} alt={item.title} className={styles.image} decoding="async" />
         {item.imageCredit && (
           <figcaption className={styles.credit}>{item.imageCredit}</figcaption>
         )}

@@ -1,0 +1,171 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.poll {
+  padding: 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--stone);
+}
+
+.open {
+  color: var(--juniper);
+  font-weight: 700;
+}
+
+.closed {
+  font-weight: 700;
+}
+
+.question {
+  font-size: 20px;
+  color: var(--juniper-deep);
+  margin-bottom: 18px;
+}
+
+.options {
+  border: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.option,
+.optionOn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-control);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.option:hover {
+  border-color: var(--juniper);
+}
+
+.optionOn {
+  border-color: var(--juniper);
+  background: var(--juniper-soft);
+  font-weight: 600;
+}
+
+.option input,
+.optionOn input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--juniper);
+}
+
+.poll button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.resultHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.resultLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mineIcon {
+  color: var(--juniper);
+}
+
+.pct {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--stone);
+}
+
+.track {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--leaf-bg);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #9fbcab;
+  transform-origin: left;
+  animation: grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.leader .fill {
+  background: var(--juniper);
+}
+
+.leader .pct {
+  color: var(--juniper-deep);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--stone);
+}
+
+.note {
+  margin: 28px 0 0;
+  color: var(--stone);
+  font-size: 14px;
+  max-width: 70ch;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .poll {
+    padding: 16px;
+  }
+
+  .question {
+    font-size: 18px;
+  }
+}

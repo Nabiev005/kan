@@ -390,3 +390,14 @@
     gap: 12px;
   }
 }
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
+.formNote {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--stone);
+  max-width: 70ch;
+}

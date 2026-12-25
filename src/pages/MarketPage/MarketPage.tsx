@@ -24,6 +24,9 @@ import { PageHeader } from "../../components/PageHeader/PageHeader";
 import { VillageFilter } from "../../components/VillageFilter/VillageFilter";
 import { usePortal } from "../../store/portalContext";
 import { Reveal } from "../../components/Reveal/Reveal";
+import { ImagePicker } from "../../components/ImagePicker/ImagePicker";
+import { useOpenParam } from "../../utils/useOpenParam";
+import { usePageTitle } from "../../utils/usePageTitle";
 import styles from "./MarketPage.module.css";
 
 const CATEGORIES: MarketCategory[] = [
@@ -46,7 +49,7 @@ const PHONE_PATTERN = /^996\d{9}$/;
 
 export function MarketPage() {
   const {
-    market: items,
+    publicMarket: items,
     addMarketItem,
     toggleFavorite,
     selectedVillage,
@@ -56,8 +59,9 @@ export function MarketPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<MarketCategory | "all">("all");
   const [justPosted, setJustPosted] = useState(false);
-  const [openItemId, setOpenItemId] = useState<string | null>(null);
+  const [openItemId, setOpenItemId] = useOpenParam();
   const openItem = items.find((i) => i.id === openItemId) ?? null;
+  usePageTitle(openItem ? openItem.title : "Айыл базар");
 
   const [newTitle, setNewTitle] = useState("");
   const [newPrice, setNewPrice] = useState("");
@@ -68,6 +72,8 @@ export function MarketPage() {
   const [newPhone, setNewPhone] = useState("+996 ");
   const [newDescription, setNewDescription] = useState("");
   const [phoneError, setPhoneError] = useState("");
+  const [newImage, setNewImage] = useState("");
+  const [newSeller, setNewSeller] = useState("");
 
   const filteredItems = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -102,6 +108,8 @@ export function MarketPage() {
     setNewPrice("");
     setNewPhone("+996 ");
     setNewDescription("");
+    setNewImage("");
+    setNewSeller("");
     setPhoneError("");
   };
 
@@ -122,17 +130,17 @@ export function MarketPage() {
       village: newVillage,
       date: todayString(),
       category: newCategory,
-      image: CATEGORY_IMAGES[newCategory],
+      image: newImage || CATEGORY_IMAGES[newCategory],
       phone: `+${cleanPhone}`,
       whatsapp: `https://wa.me/${cleanPhone}`,
+      seller: newSeller.trim() || undefined,
       description: newDescription.trim() || undefined,
       isFavorite: false,
+      status: "pending",
+      views: 0,
     };
 
     addMarketItem(created);
-    setSelectedCategory("all");
-    setSearchQuery("");
-    onSelectVillage("all");
     resetForm();
     onFormOpenChange(false);
     setJustPosted(true);
@@ -177,7 +185,8 @@ export function MarketPage() {
       <div className="wrap">
         {justPosted && (
           <div className={styles.success} role="status">
-            Жарнамаңыз жарыяланды. Ал тизменин башында турат.
+            Жарнамаңыз кабыл алынды. Айыл өкмөтү текшергенден кийин базарга чыгат,
+            көбүнчө бир күндүн ичинде.
             <button type="button" onClick={() => setJustPosted(false)} aria-label="Жабуу">
               <FaTimes aria-hidden="true" />
             </button>
@@ -255,6 +264,15 @@ export function MarketPage() {
                   </small>
                 )}
               </label>
+              <label className={styles.field}>
+                <span>Атыңыз (милдеттүү эмес)</span>
+                <input
+                  type="text"
+                  placeholder="Мисалы: Бакыт"
+                  value={newSeller}
+                  onChange={(e) => setNewSeller(e.target.value)}
+                />
+              </label>
               <label className={`${styles.field} ${styles.fieldWide}`}>
                 <span>Кошумча маалымат (милдеттүү эмес)</span>
                 <textarea
@@ -264,10 +282,22 @@ export function MarketPage() {
                   onChange={(e) => setNewDescription(e.target.value)}
                 />
               </label>
+              <div className={styles.fieldFull}>
+                <ImagePicker
+                  label="Сүрөт (милдеттүү эмес)"
+                  value={newImage}
+                  onChange={setNewImage}
+                  fallbackHint="Сүрөт кошпосоңуз, категориянын жалпы сүрөтү коюлат. Телефондон дароо тартып жүктөсөңүз да болот."
+                />
+              </div>
             </div>
+            <p className={styles.formNote}>
+              Жарнама айыл өкмөтү текшергенден кийин чыгат. Ошентип базарды алдамчы
+              жарнамалардан коргойбуз.
+            </p>
             <div className={styles.formActions}>
               <button type="submit" className={styles.submitBtn}>
-                Жарнаманы жарыялоо
+                Жарнаманы жөнөтүү
               </button>
               <button
                 type="button"

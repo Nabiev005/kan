@@ -3,8 +3,10 @@ import { IMAGES, USEFUL_CONTACTS, VILLAGE_LABELS } from "../../data/mockPortalDa
 import { PageHeader } from "../../components/PageHeader/PageHeader";
 import { ContactIcon } from "../../components/ContactIcon/ContactIcon";
 import styles from "./ContactsPage.module.css";
+import { usePageTitle } from "../../utils/usePageTitle";
 
 export function ContactsPage() {
+  usePageTitle("Байланыштар");
   return (
     <div>
       <PageHeader

@@ -1,19 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { FaBars, FaChevronDown, FaTimes, FaUserShield } from "react-icons/fa";
+import { FaBars, FaChevronDown, FaSearch, FaTimes, FaUserShield } from "react-icons/fa";
 import type { PortalPage, VillageSlug } from "../../types/portal";
 import { VILLAGES } from "../../data/mockPortalData";
-import { PAGE_PATHS, PATHS } from "../../appRouter/paths";
+import { LIFE_LINKS, PAGE_PATHS, PATHS } from "../../appRouter/paths";
 import { usePageNav } from "../../appRouter/usePageNav";
 import { usePortal } from "../../store/portalContext";
 import styles from "./Navbar.module.css";
-import Logo from "../../assets/images/logo.png";
+import Logo from "../../assets/images/logo-sm.png";
 
 const LINKS: { page: PortalPage; label: string }[] = [
   { page: "home", label: "Башкы бет" },
   { page: "news", label: "Жаңылыктар" },
-  { page: "market", label: "Айыл базар" },
   { page: "contacts", label: "Байланыштар" },
+];
+
+/** "Айыл турмушу" менюсу: базар биринчи, анан калган бөлүмдөр */
+const LIFE_MENU = [
+  { page: "market" as PortalPage, label: "Айыл базар", hint: "Сатуу, сатып алуу, жарнама" },
+  ...LIFE_LINKS,
 ];
 
 function pageFromPath(pathname: string): PortalPage {
@@ -28,10 +33,12 @@ export function Navbar() {
   const activePage = pageFromPath(pathname);
   const onSelectPage = usePageNav();
   const { selectedVillage, setSelectedVillage: onSelectVillage, isAdmin } = usePortal();
-  const [villagesOpen, setVillagesOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<"villages" | "life" | null>(null);
+  const villagesOpen = openMenu === "villages";
+  const lifeOpen = openMenu === "life";
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -41,15 +48,16 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (!villagesOpen) return;
+    if (!openMenu) return;
 
     const handleClick = (e: MouseEvent) => {
-      if (!dropdownRef.current?.contains(e.target as Node)) {
-        setVillagesOpen(false);
+      const target = e.target as HTMLElement;
+      if (!target.closest(`.${styles.dropdownWrap}`) || !navRef.current?.contains(target)) {
+        setOpenMenu(null);
       }
     };
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setVillagesOpen(false);
+      if (e.key === "Escape") setOpenMenu(null);
     };
 
     document.addEventListener("mousedown", handleClick);
@@ -58,13 +66,15 @@ export function Navbar() {
       document.removeEventListener("mousedown", handleClick);
       document.removeEventListener("keydown", handleKey);
     };
-  }, [villagesOpen]);
+  }, [openMenu]);
 
   const go = (page: PortalPage) => {
     onSelectPage(page);
     setMenuOpen(false);
-    setVillagesOpen(false);
+    setOpenMenu(null);
   };
+
+  const lifeActive = LIFE_MENU.some((l) => l.page === activePage);
 
   const goVillage = (village: VillageSlug | "all") => {
     onSelectVillage(village);
@@ -105,6 +115,7 @@ export function Navbar() {
 
         <nav
           id="main-nav"
+          ref={navRef}
           className={`${styles.nav} ${menuOpen ? styles.navOpen : ""}`}
           aria-label="Негизги меню"
         >
@@ -117,13 +128,13 @@ export function Navbar() {
             Башкы бет
           </button>
 
-          <div className={styles.dropdownWrap} ref={dropdownRef}>
+          <div className={styles.dropdownWrap}>
             <button
               type="button"
               className={`${styles.navLink} ${activePage === "about" ? styles.active : ""}`}
               aria-expanded={villagesOpen}
               aria-haspopup="true"
-              onClick={() => setVillagesOpen((prev) => !prev)}
+              onClick={() => setOpenMenu((prev) => (prev === "villages" ? null : "villages"))}
             >
               <span>Айыл тууралуу</span>
               <FaChevronDown
@@ -154,6 +165,38 @@ export function Navbar() {
             )}
           </div>
 
+          <div className={styles.dropdownWrap}>
+            <button
+              type="button"
+              className={`${styles.navLink} ${lifeActive ? styles.active : ""}`}
+              aria-expanded={lifeOpen}
+              aria-haspopup="true"
+              onClick={() => setOpenMenu((prev) => (prev === "life" ? null : "life"))}
+            >
+              <span>Айыл турмушу</span>
+              <FaChevronDown
+                className={`${styles.caret} ${lifeOpen ? styles.caretOpen : ""}`}
+                aria-hidden="true"
+              />
+            </button>
+            {lifeOpen && (
+              <div className={`${styles.dropdownMenu} ${styles.lifeMenu}`}>
+                {LIFE_MENU.map((l) => (
+                  <button
+                    key={l.page}
+                    type="button"
+                    className={`${styles.dropdownItem} ${activePage === l.page ? styles.selected : ""}`}
+                    aria-current={activePage === l.page ? "page" : undefined}
+                    onClick={() => go(l.page)}
+                  >
+                    <span className={styles.itemLabel}>{l.label}</span>
+                    <span className={styles.itemHint}>{l.hint}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
           {LINKS.slice(1).map((link) => (
             <button
               key={link.page}
@@ -167,11 +210,24 @@ export function Navbar() {
           ))}
 
           <Link
+            to={PATHS.search}
+            className={`${styles.searchLink} ${activePage === "search" ? styles.searchActive : ""}`}
+            aria-label="Сайттан издөө"
+            onClick={() => {
+              setMenuOpen(false);
+              setOpenMenu(null);
+            }}
+          >
+            <FaSearch aria-hidden="true" />
+            <span className={styles.searchText}>Издөө</span>
+          </Link>
+
+          <Link
             to={isAdmin ? PATHS.admin : PATHS.adminLogin}
             className={styles.postBtn}
             onClick={() => {
               setMenuOpen(false);
-              setVillagesOpen(false);
+              setOpenMenu(null);
             }}
           >
             <FaUserShield aria-hidden="true" />

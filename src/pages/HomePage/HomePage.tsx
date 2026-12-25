@@ -12,17 +12,22 @@ import { UsefulContacts } from "../../components/UsefulContacts/UsefulContacts";
 import { MarketCard } from "../../components/MarketCard/MarketCard";
 import { NewsDetail } from "../../components/NewsDetail/NewsDetail";
 import { MarketDetail } from "../../components/MarketDetail/MarketDetail";
+import { OutageBar } from "../../components/OutageBar/OutageBar";
+import { usePageTitle } from "../../utils/usePageTitle";
+import { TodayStrip } from "./TodayStrip";
 import styles from "./HomePage.module.css";
 
 export function HomePage() {
-  const { news, market } = usePortal();
+  const { news, publicMarket: market } = usePortal();
   const onSelectPage = usePageNav();
   const latestAnnouncement = news.find((n) => n.category === "Жарыялар");
   const [openNews, setOpenNews] = useState<NewsItem | null>(null);
   const [openItem, setOpenItem] = useState<MarketItem | null>(null);
+  usePageTitle();
 
   return (
     <div>
+      <OutageBar />
       <HeroBanner
         image={Kan}
         announcement={latestAnnouncement}
@@ -32,6 +37,8 @@ export function HomePage() {
       />
 
       <CategoryBar onSelectPage={onSelectPage} />
+
+      <TodayStrip />
 
       <div className={`wrap ${styles.mainGrid}`}>
         <section aria-labelledby="latest-news-title">

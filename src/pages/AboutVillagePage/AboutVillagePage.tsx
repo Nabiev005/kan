@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { FaHome, FaMountain, FaUsers } from "react-icons/fa";
+import type { IconType } from "react-icons";
+import { FaHome, FaMountain, FaRoad, FaUsers } from "react-icons/fa";
 import { usePortal } from "../../store/portalContext";
 import {
   VILLAGES,
@@ -13,6 +14,7 @@ import {
 import { PageHeader } from "../../components/PageHeader/PageHeader";
 import { VillageFilter } from "../../components/VillageFilter/VillageFilter";
 import styles from "./AboutVillagePage.module.css";
+import { usePageTitle } from "../../utils/usePageTitle";
 
 type AboutTab =
   | "history"
@@ -29,7 +31,42 @@ const TABS: { id: AboutTab; label: string }[] = [
   { id: "gallery", label: "Галерея" },
 ];
 
+const ALL_VILLAGES_HAVE_STATS = VILLAGES.every((v) => v.stats?.population !== undefined);
+
+/** "Бардык айылдар" тандалганда: үч айылдын маалыматтарынын жыйындысы */
+function allStatRows(): { Icon: IconType; value: string; label: string }[] {
+  if (!ALL_VILLAGES_HAVE_STATS) {
+    return [
+      { Icon: FaUsers, value: formatNumber(VILLAGE_STATS.population), label: "Эл саны" },
+      { Icon: FaHome, value: formatNumber(VILLAGE_STATS.households), label: "Түтүн (үй-бүлө)" },
+      { Icon: FaMountain, value: VILLAGE_STATS.elevation, label: "Деңиз деңгээлинен бийиктиги" },
+    ];
+  }
+  const total = VILLAGES.reduce((n, v) => n + (v.stats?.population ?? 0), 0);
+  const year = VILLAGES[0].stats?.populationYear;
+  const heights = VILLAGES.map((v) => Number((v.stats?.elevation ?? "").replace(/\D/g, ""))).filter(
+    (h) => h > 0
+  );
+  const rows: { Icon: IconType; value: string; label: string }[] = [
+    {
+      Icon: FaUsers,
+      value: formatNumber(total),
+      label: `Үч айылдын калкы${year ? ` (${year}-жыл)` : ""}`,
+    },
+    { Icon: FaHome, value: String(VILLAGES.length), label: "Айыл" },
+  ];
+  if (heights.length > 0) {
+    rows.push({
+      Icon: FaMountain,
+      value: `${formatNumber(Math.min(...heights))}–${formatNumber(Math.max(...heights))} м`,
+      label: "Деңиз деңгээлинен бийиктиги",
+    });
+  }
+  return rows;
+}
+
 export function AboutVillagePage() {
+  usePageTitle("Айыл тууралуу");
   const { selectedVillage, setSelectedVillage: onSelectVillage } = usePortal();
   const [activeTab, setActiveTab] = useState<AboutTab>("history");
 
@@ -37,6 +74,39 @@ export function AboutVillagePage() {
     selectedVillage === "all"
       ? VILLAGES[0]
       : VILLAGES.find((v) => v.slug === selectedVillage) ?? VILLAGES[0];
+
+  // Айыл тандалып, анын өз тексти болсо ошол көрсөтүлөт
+  const own = selectedVillage === "all" ? undefined : activeVillageInfo;
+  const ownStats = own?.stats;
+  const sourceNote = own?.source ? (
+    <p className={styles.source}>Булак: {own.source}</p>
+  ) : null;
+  const paragraphs = (list: string[]) =>
+    list.map((text, i) => (
+      <p key={i} className={styles.paragraph}>
+        {text}
+      </p>
+    ));
+
+  const statRows: { Icon: IconType; value: string; label: string }[] = ownStats
+    ? [
+        ownStats.population !== undefined && {
+          Icon: FaUsers,
+          value: formatNumber(ownStats.population),
+          label: `Эл саны${ownStats.populationYear ? ` (${ownStats.populationYear}-жыл)` : ""}`,
+        },
+        ownStats.elevation && {
+          Icon: FaMountain,
+          value: ownStats.elevation,
+          label: "Деңиз деңгээлинен бийиктиги",
+        },
+        ownStats.distanceToCity && {
+          Icon: FaRoad,
+          value: ownStats.distanceToCity,
+          label: "Баткен шаарына чейин",
+        },
+      ].filter((r): r is { Icon: IconType; value: string; label: string } => Boolean(r))
+    : allStatRows();
 
   const headingText =
     selectedVillage === "all"
@@ -49,17 +119,28 @@ export function AboutVillagePage() {
         return (
           <div className={styles.articleCard}>
             <h2 className={styles.articleTitle}>{headingText}</h2>
-            <p className={styles.paragraph}>{VILLAGE_HISTORY_TEXT}</p>
-            <p className={styles.paragraph}>
-              {activeVillageInfo.description} Бул аймак Кан, Сары-Талаа жана
-              Тунук-Суу тургундарынын эмгеги, мектеп-билим берүү салттары жана
-              бири-бирине болгон колдоосу менен өнүгүп келет.
-            </p>
+            {own?.history ? (
+              <>
+                {paragraphs(own.history)}
+                {sourceNote}
+              </>
+            ) : (
+              <>
+                <p className={styles.paragraph}>{VILLAGE_HISTORY_TEXT}</p>
+                <p className={styles.paragraph}>
+                  {activeVillageInfo.description} Бул аймак Кан, Сары-Талаа жана
+                  Тунук-Суу тургундарынын эмгеги, мектеп-билим берүү салттары жана
+                  бири-бирине болгон колдоосу менен өнүгүп келет.
+                </p>
+              </>
+            )}
             <div className={styles.photoBox}>
               <img
                 src={VILLAGE_GALLERY[0].image}
                 alt={VILLAGE_GALLERY[0].title}
                 className={styles.photo}
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -69,17 +150,28 @@ export function AboutVillagePage() {
         return (
           <div className={styles.articleCard}>
             <h2 className={styles.articleTitle}>Географиясы жана жайгашуусу</h2>
-            <p className={styles.paragraph}>{VILLAGE_GEOGRAPHY_TEXT}</p>
-            <p className={styles.paragraph}>
-              Кан, Сары-Талаа жана Тунук-Суу айылдары бири-бирине жакын
-              жайгашып, чарбалык, коомдук жана транспорттук жактан тыгыз
-              байланышта.
-            </p>
+            {own?.geography ? (
+              <>
+                {paragraphs(own.geography)}
+                {sourceNote}
+              </>
+            ) : (
+              <>
+                <p className={styles.paragraph}>{VILLAGE_GEOGRAPHY_TEXT}</p>
+                <p className={styles.paragraph}>
+                  Кан, Сары-Талаа жана Тунук-Суу айылдары бири-бирине жакын
+                  жайгашып, чарбалык, коомдук жана транспорттук жактан тыгыз
+                  байланышта.
+                </p>
+              </>
+            )}
             <div className={styles.photoBox}>
               <img
                 src={VILLAGE_GALLERY[1].image}
                 alt={VILLAGE_GALLERY[1].title}
                 className={styles.photo}
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -89,14 +181,23 @@ export function AboutVillagePage() {
         return (
           <div className={styles.articleCard}>
             <h2 className={styles.articleTitle}>Эли жана жамаат</h2>
-            <p className={styles.paragraph}>
-              Аймактын эли эмгекчилдиги, меймандостугу, салт-санаага болгон
-              урматы жана жаштарды колдоо демилгелери менен айырмаланат.
-            </p>
-            <p className={styles.paragraph}>
-              Айыл тургундары дыйканчылык, багбанчылык, мал чарбачылык, билим
-              берүү жана ишкердик тармактарында жигердүү эмгектенишет.
-            </p>
+            {own?.people ? (
+              <>
+                {paragraphs(own.people)}
+                {sourceNote}
+              </>
+            ) : (
+              <>
+                <p className={styles.paragraph}>
+                  Аймактын эли эмгекчилдиги, меймандостугу, салт-санаага болгон
+                  урматы жана жаштарды колдоо демилгелери менен айырмаланат.
+                </p>
+                <p className={styles.paragraph}>
+                  Айыл тургундары дыйканчылык, багбанчылык, мал чарбачылык, билим
+                  берүү жана ишкердик тармактарында жигердүү эмгектенишет.
+                </p>
+              </>
+            )}
           </div>
         );
 
@@ -116,6 +217,8 @@ export function AboutVillagePage() {
                 src={VILLAGE_GALLERY[2].image}
                 alt={VILLAGE_GALLERY[2].title}
                 className={styles.photo}
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -132,6 +235,8 @@ export function AboutVillagePage() {
                     src={item.image}
                     alt={item.title}
                     className={styles.galleryImg}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <figcaption className={styles.galleryCaption}>
                     {item.title}
@@ -190,41 +295,17 @@ export function AboutVillagePage() {
             <div className={styles.statsCard}>
               <h2 className={styles.statsHeading}>Сандар менен</h2>
 
-              <div className={styles.statItem}>
-                <span className={styles.statIcon} aria-hidden="true">
-                  <FaUsers />
-                </span>
-                <div>
-                  <div className={styles.statValue}>
-                    {formatNumber(VILLAGE_STATS.population)}
+              {statRows.map(({ Icon, value, label }) => (
+                <div key={label} className={styles.statItem}>
+                  <span className={styles.statIcon} aria-hidden="true">
+                    <Icon />
+                  </span>
+                  <div>
+                    <div className={styles.statValue}>{value}</div>
+                    <div className={styles.statLabel}>{label}</div>
                   </div>
-                  <div className={styles.statLabel}>Эл саны</div>
                 </div>
-              </div>
-
-              <div className={styles.statItem}>
-                <span className={styles.statIcon} aria-hidden="true">
-                  <FaHome />
-                </span>
-                <div>
-                  <div className={styles.statValue}>
-                    {formatNumber(VILLAGE_STATS.households)}
-                  </div>
-                  <div className={styles.statLabel}>Түтүн (үй-бүлө)</div>
-                </div>
-              </div>
-
-              <div className={styles.statItem}>
-                <span className={styles.statIcon} aria-hidden="true">
-                  <FaMountain />
-                </span>
-                <div>
-                  <div className={styles.statValue}>
-                    {VILLAGE_STATS.elevation}
-                  </div>
-                  <div className={styles.statLabel}>Деңиз деңгээлинен бийиктиги</div>
-                </div>
-              </div>
+              ))}
             </div>
 
             <blockquote className={styles.quoteCard}>

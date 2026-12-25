@@ -1,0 +1,30 @@
+.share,
+.compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: #e7f6ec;
+  color: #11703a;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.share {
+  padding: 0 18px;
+}
+
+.compact {
+  width: 44px;
+  flex: none;
+  font-size: 19px;
+}
+
+.share:hover,
+.compact:hover {
+  background: #1f9d55;
+  color: #fff;
+}

@@ -1,0 +1,281 @@
+/* Айыл турмушу беттеринин жалпы стилдери */
+
+.section {
+  margin-top: 36px;
+}
+
+.section:first-child {
+  margin-top: 0;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sectionHead h2 {
+  font-size: 22px;
+  color: var(--juniper-deep);
+}
+
+.lead {
+  margin: 6px 0 0;
+  color: var(--stone);
+  max-width: 62ch;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip,
+.chipActive {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--juniper);
+  color: var(--juniper);
+}
+
+.chipActive {
+  background: var(--juniper);
+  border-color: var(--juniper);
+  color: var(--white);
+}
+
+.primaryBtn,
+.ghostBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.primaryBtn {
+  border: none;
+  background: var(--apricot);
+  color: var(--juniper-deep);
+}
+
+.primaryBtn:hover {
+  background: #f0b354;
+}
+
+.ghostBtn {
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.ghostBtn:hover {
+  border-color: var(--juniper);
+  color: var(--juniper);
+}
+
+.callBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--juniper);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.callBtn:hover {
+  background: var(--juniper-deep);
+}
+
+/* Форма */
+.form {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--apricot);
+  border-radius: var(--r-panel);
+  padding: 22px;
+  margin-bottom: 28px;
+  animation: formIn 0.3s ease-out;
+}
+
+.formTitle {
+  font-size: 19px;
+  margin-bottom: 16px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-weight: 400;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--white);
+}
+
+.field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--juniper);
+  box-shadow: 0 0 0 3px var(--juniper-soft);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--shyrdak);
+}
+
+.fieldError {
+  font-size: 13px;
+  color: var(--shyrdak);
+}
+
+.formNote {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--stone);
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.success {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: var(--r-control);
+  border-left: 5px solid var(--juniper);
+  background: var(--juniper-soft);
+  color: var(--juniper-deep);
+  font-weight: 600;
+}
+
+.success button {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.empty {
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--stone);
+  background: var(--white);
+  border: 1.5px dashed var(--line);
+  border-radius: var(--r-panel);
+}
+
+.empty h3 {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.empty p {
+  margin: 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 14px;
+  color: var(--stone);
+}
+
+.meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@keyframes formIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 640px) {
+  .form {
+    padding: 16px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formActions > * {
+    flex: 1 1 100%;
+  }
+}

@@ -3,7 +3,14 @@ import type { MarketItem, NewsItem, VillageFilterValue } from "../types/portal";
 
 export interface PortalState {
   news: NewsItem[];
+  /** Бардык жарнамалар, текшерүүдөгүлөр да кошо (админ үчүн) */
   market: MarketItem[];
+  /** Сайтта көрүнгөн, уруксат алган жарнамалар */
+  publicMarket: MarketItem[];
+  approveMarketItem: (id: string) => void;
+  /** Жаңылык же жарнама ачылганда көрүү санын бирге көбөйтөт */
+  countNewsView: (id: string) => void;
+  countMarketView: (id: string) => void;
   selectedVillage: VillageFilterValue;
   setSelectedVillage: (village: VillageFilterValue) => void;
   addNews: (item: NewsItem) => void;

@@ -1,13 +1,14 @@
 import { RouterProvider } from "react-router-dom";
 import { appRouter } from "./appRouter/approuter";
 import { PortalProvider } from "./store/PortalProvider";
+import { CommunityProvider } from "./store/CommunityProvider";
 
-export function App() {
+export default function App() {
   return (
     <PortalProvider>
-      <RouterProvider router={appRouter} />
+      <CommunityProvider>
+        <RouterProvider router={appRouter} />
+      </CommunityProvider>
     </PortalProvider>
   );
 }
-
-export default App;

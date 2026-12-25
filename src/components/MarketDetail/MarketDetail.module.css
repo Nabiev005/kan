@@ -140,9 +140,18 @@
 }
 
 .footer {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   gap: 10px;
+}
+
+.footer > .call,
+.footer > .wa {
+  flex: 1;
+}
+
+.footer > a:last-child {
+  min-height: 50px;
+  width: 50px;
 }
 
 .call,

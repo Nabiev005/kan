@@ -1,7 +1,11 @@
-import { FaEye, FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
+import { useEffect } from "react";
+import { FaEye, FaMapMarkerAlt } from "react-icons/fa";
 import type { NewsItem } from "../../types/portal";
 import { VILLAGE_LABELS, formatNumber } from "../../data/mockPortalData";
+import { usePortal } from "../../store/portalContext";
+import { PATHS } from "../../appRouter/paths";
 import { Modal } from "../Modal/Modal";
+import { ShareButton } from "../ShareButton/ShareButton";
 import styles from "./NewsDetail.module.css";
 
 interface NewsDetailProps {
@@ -10,7 +14,11 @@ interface NewsDetailProps {
 }
 
 export function NewsDetail({ item, onClose }: NewsDetailProps) {
-  const shareText = encodeURIComponent(`${item.title}\n\n${item.excerpt}`);
+  const { countNewsView } = usePortal();
+
+  useEffect(() => {
+    countNewsView(item.id);
+  }, [countNewsView, item.id]);
 
   return (
     <Modal
@@ -18,15 +26,10 @@ export function NewsDetail({ item, onClose }: NewsDetailProps) {
       onClose={onClose}
       footer={
         <div className={styles.footer}>
-          <a
-            className={styles.share}
-            href={`https://wa.me/?text=${shareText}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaWhatsapp aria-hidden="true" />
-            <span>WhatsApp'ка бөлүшүү</span>
-          </a>
+          <ShareButton
+            text={`${item.title}\n\n${item.excerpt}`}
+            path={`${PATHS.news}?open=${item.id}`}
+          />
           <button type="button" className={styles.close} onClick={onClose}>
             Жабуу
           </button>
@@ -34,7 +37,7 @@ export function NewsDetail({ item, onClose }: NewsDetailProps) {
       }
     >
       <figure className={styles.figure}>
-        <img src={item.image} alt="" className={styles.image} />
+        <img src={item.image} alt="" className={styles.image} decoding="async" />
         {item.imageCredit && (
           <figcaption className={styles.credit}>{item.imageCredit}</figcaption>
         )}

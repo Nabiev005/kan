@@ -1,6 +1,7 @@
 import { Link, Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import { USEFUL_CONTACTS, VILLAGES } from "../../data/mockPortalData";
-import { PATHS } from "../../appRouter/paths";
+import { LIFE_LINKS, PAGE_PATHS, PATHS } from "../../appRouter/paths";
+import { InstallApp, OfflineBanner } from "../../components/InstallApp/InstallApp";
 import { Navbar } from "../../components/Navbar/Navbar";
 import { Ornament } from "../../components/Ornament/Ornament";
 
@@ -18,6 +19,7 @@ export function SiteLayout() {
 
   return (
     <div className="app-shell">
+      <OfflineBanner />
       <Navbar />
 
       <main className="app-main">
@@ -36,6 +38,7 @@ export function SiteLayout() {
               {VILLAGES.map((v) => v.name.replace(" айылы", "")).join(", ")}{" "}
               айылдарынын жамааттык порталы. Баткен облусу, Алтын-Бешик аймагы.
             </p>
+            <InstallApp />
           </div>
           <div>
             <h3>Бөлүмдөр</h3>
@@ -43,6 +46,18 @@ export function SiteLayout() {
               {FOOTER_LINKS.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} className="app-footer-link">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>Айыл турмушу</h3>
+            <ul>
+              {LIFE_LINKS.map((link) => (
+                <li key={link.page}>
+                  <Link to={PAGE_PATHS[link.page]} className="app-footer-link">
                     {link.label}
                   </Link>
                 </li>

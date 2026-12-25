@@ -4,10 +4,12 @@ import { FaArrowLeft, FaEye, FaEyeSlash } from "react-icons/fa";
 import { PATHS } from "../../appRouter/paths";
 import { usePortal } from "../../store/portalContext";
 import { Ornament } from "../../components/Ornament/Ornament";
-import Logo from "../../assets/images/logo.png";
+import Logo from "../../assets/images/logo-sm.png";
 import styles from "./AdminLoginPage.module.css";
+import { usePageTitle } from "../../utils/usePageTitle";
 
 export function AdminLoginPage() {
+  usePageTitle("Админ кирүүсү");
   const { isAdmin, login } = usePortal();
   const navigate = useNavigate();
   const location = useLocation();

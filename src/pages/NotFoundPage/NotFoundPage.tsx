@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { PATHS } from "../../appRouter/paths";
 import styles from "./NotFoundPage.module.css";
+import { usePageTitle } from "../../utils/usePageTitle";
 
 export function NotFoundPage() {
+  usePageTitle("Мындай бет жок");
   return (
     <section className={`wrap ${styles.box}`}>
       <p className={styles.code}>404</p>

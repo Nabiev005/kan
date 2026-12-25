@@ -249,3 +249,9 @@
     transform: translateY(10px);
   }
 }
+
+.source {
+  margin: 4px 0 16px;
+  font-size: 14px;
+  color: var(--stone);
+}

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { FaArrowLeft, FaArrowRight, FaSearch } from "react-icons/fa";
-import type { NewsCategory, NewsItem } from "../../types/portal";
+import type { NewsCategory } from "../../types/portal";
 import { IMAGES } from "../../data/mockPortalData";
 import { usePortal } from "../../store/portalContext";
 import { PageHeader } from "../../components/PageHeader/PageHeader";
@@ -8,6 +8,8 @@ import { VillageFilter } from "../../components/VillageFilter/VillageFilter";
 import { NewsCard } from "../../components/NewsCard/NewsCard";
 import { NewsDetail } from "../../components/NewsDetail/NewsDetail";
 import { Reveal } from "../../components/Reveal/Reveal";
+import { useOpenParam } from "../../utils/useOpenParam";
+import { usePageTitle } from "../../utils/usePageTitle";
 import styles from "./NewsPage.module.css";
 
 const CATEGORIES: (NewsCategory | "all")[] = [
@@ -24,7 +26,9 @@ export function NewsPage() {
   const [activeCategory, setActiveCategory] = useState<NewsCategory | "all">("all");
   const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  const [openNews, setOpenNews] = useState<NewsItem | null>(null);
+  const [openId, setOpenId] = useOpenParam();
+  const openNews = news.find((n) => n.id === openId) ?? null;
+  usePageTitle(openNews ? openNews.title : "Жаңылыктар");
 
   const filteredNews = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -121,7 +125,7 @@ export function NewsPage() {
             className={styles.grid}
           >
             {currentNews.map((item) => (
-              <NewsCard key={item.id} item={item} onOpen={setOpenNews} />
+              <NewsCard key={item.id} item={item} onOpen={(n) => setOpenId(n.id)} />
             ))}
           </Reveal>
         ) : (
@@ -167,7 +171,7 @@ export function NewsPage() {
         )}
       </div>
 
-      {openNews && <NewsDetail item={openNews} onClose={() => setOpenNews(null)} />}
+      {openNews && <NewsDetail item={openNews} onClose={() => setOpenId(null)} />}
     </div>
   );
 }

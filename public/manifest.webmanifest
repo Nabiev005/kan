@@ -1,0 +1,21 @@
+{
+  "name": "Кан айылы: жамааттык портал",
+  "short_name": "Кан айылы",
+  "description": "Кан, Сары-Талаа жана Тунук-Суу айылдарынын порталы: жаңылыктар, суу кезеги, айыл базар, арыздар.",
+  "lang": "ky",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f2f5f0",
+  "theme_color": "#1f4d3a",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Суу кезеги", "url": "/water", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Айыл базар", "url": "/market", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Жаңылыктар", "url": "/news", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

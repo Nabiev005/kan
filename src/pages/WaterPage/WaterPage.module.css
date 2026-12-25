@@ -1,0 +1,249 @@
+.outages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.outage {
+  --tone: var(--apricot);
+  display: flex;
+  gap: 16px;
+  padding: 16px 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--tone);
+  border-radius: var(--r-panel);
+}
+
+.outage[data-kind="Суу"] {
+  --tone: #2f7fb0;
+}
+
+.outage[data-kind="Газ"] {
+  --tone: var(--shyrdak);
+}
+
+.outage[data-kind="Жол"] {
+  --tone: var(--stone);
+}
+
+.outageIcon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 16%, white);
+  color: var(--tone);
+  font-size: 19px;
+}
+
+.outageText {
+  min-width: 0;
+}
+
+.outageWhen {
+  margin: 0;
+  font-weight: 700;
+  color: var(--juniper-deep);
+}
+
+.outageTitle {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  margin: 2px 0 4px;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.day,
+.dayActive {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  padding: 6px 4px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--white);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.day:hover {
+  border-color: var(--juniper);
+}
+
+.dayActive {
+  background: var(--juniper);
+  border-color: var(--juniper);
+  color: var(--white);
+}
+
+.todayMark {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--apricot);
+  color: var(--juniper-deep);
+}
+
+.filterRow {
+  margin-bottom: 16px;
+}
+
+.slots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.slot,
+.slotLive {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) minmax(160px, 260px);
+  align-items: center;
+  gap: 8px 20px;
+  padding: 14px 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  animation: slotIn 0.35s ease-out both;
+}
+
+.slot:nth-child(2),
+.slotLive:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.slot:nth-child(3),
+.slotLive:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.slotLive {
+  border-color: #2f7fb0;
+  box-shadow: 0 0 0 3px #d9ebf6;
+}
+
+.slotTime {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--juniper-deep);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.slotTime svg {
+  color: #2f7fb0;
+  font-size: 15px;
+}
+
+.slotPlace h3 {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.slotPlace p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--stone);
+}
+
+/* 24 сааттык тилке: суу берилген убакыт көк менен боелот */
+.dayBar {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--leaf-bg) 0 calc(25% - 1px),
+    var(--line) calc(25% - 1px) 25%
+  );
+  overflow: hidden;
+}
+
+.dayFill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: #2f7fb0;
+}
+
+.nowLine {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: var(--shyrdak);
+}
+
+.liveBadge {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #d9ebf6;
+  color: #1d5c84;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.contactNote {
+  margin: 18px 0 0;
+  color: var(--stone);
+}
+
+.contactNote a {
+  color: var(--juniper);
+  font-weight: 700;
+}
+
+@keyframes slotIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 760px) {
+  .days {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .day,
+  .dayActive {
+    flex: 0 0 auto;
+    min-width: 104px;
+    scroll-snap-align: start;
+  }
+
+  .slot,
+  .slotLive {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+}

@@ -24,9 +24,45 @@ import {
 } from "../../data/mockPortalData";
 import { usePortal } from "../../store/portalContext";
 import { ImagePicker } from "../../components/ImagePicker/ImagePicker";
+import { useCommunity } from "../../store/communityContext";
+import {
+  EventsAdmin,
+  LostFoundAdmin,
+  OutagesAdmin,
+  PollsAdmin,
+  RequestsAdmin,
+  ServicesAdmin,
+  WaterAdmin,
+} from "./CommunityPanels";
+import { ModerationQueue } from "./ModerationQueue";
+import { StatsPanel } from "./StatsPanel";
 import styles from "./AdminPage.module.css";
+import { usePageTitle } from "../../utils/usePageTitle";
 
-type AdminTab = "news" | "market";
+type AdminTab =
+  | "news"
+  | "market"
+  | "water"
+  | "outages"
+  | "events"
+  | "lostFound"
+  | "services"
+  | "requests"
+  | "polls"
+  | "stats";
+
+const TABS: { id: AdminTab; label: string }[] = [
+  { id: "news", label: "Жаңылыктар" },
+  { id: "market", label: "Айыл базар" },
+  { id: "requests", label: "Арыздар" },
+  { id: "water", label: "Суу кезеги" },
+  { id: "outages", label: "Өчүрүүлөр" },
+  { id: "events", label: "Иш-чаралар" },
+  { id: "lostFound", label: "Жоголгон/табылган" },
+  { id: "services", label: "Усталар" },
+  { id: "polls", label: "Сурамжылоо" },
+  { id: "stats", label: "Статистика" },
+];
 
 const NEWS_CATEGORIES: NewsCategory[] = ["Жаңылыктар", "Жарыялар", "Иш-чаралар"];
 
@@ -62,6 +98,7 @@ const EMPTY_FORM = {
 };
 
 export function AdminPage() {
+  usePageTitle("Башкаруу панели");
   const {
     news,
     market,
@@ -74,6 +111,7 @@ export function AdminPage() {
     resetContent,
     storageFull,
   } = usePortal();
+  const { requests, resetCommunity } = useCommunity();
   const [tab, setTab] = useState<AdminTab>("news");
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -179,6 +217,8 @@ export function AdminPage() {
   };
 
   const announcements = news.filter((n) => n.category === "Жарыялар").length;
+  const pendingAds = market.filter((m) => m.status === "pending").length;
+  const newRequests = requests.filter((r) => r.status === "Жаңы").length;
 
   const update = <K extends keyof typeof EMPTY_FORM>(key: K, value: (typeof EMPTY_FORM)[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -229,6 +269,7 @@ export function AdminPage() {
   const handleReset = () => {
     if (window.confirm("Бардык өзгөртүүлөр жоголуп, баштапкы маалымат кайтып келет. Улантасызбы?")) {
       resetContent();
+      resetCommunity();
       setFlash("Баштапкы маалымат кайтарылды.");
     }
   };
@@ -239,7 +280,8 @@ export function AdminPage() {
         <div>
           <h1 className={styles.title}>Саламатсызбы!</h1>
           <p className={styles.lead}>
-            Бул жерден жаңылык, жарыя кошуп, базардагы жарнамаларды көзөмөлдөйсүз.
+            Жаңылык, суу кезеги, өчүрүүлөр жана иш-чараларды ушул жерден жаңыртасыз.
+            Тургундардын жарнамаларын жана арыздарын да ушул жерден карайсыз.
           </p>
         </div>
         <button type="button" className={styles.resetBtn} onClick={handleReset}>
@@ -258,6 +300,20 @@ export function AdminPage() {
         <li>
           <strong>{market.length}</strong> базар жарнамасы
         </li>
+        {pendingAds > 0 && (
+          <li className={styles.summaryAlert}>
+            <button type="button" onClick={() => setTab("market")}>
+              <strong>{pendingAds}</strong> жарнама текшерүүнү күтүп жатат
+            </button>
+          </li>
+        )}
+        {newRequests > 0 && (
+          <li className={styles.summaryAlert}>
+            <button type="button" onClick={() => setTab("requests")}>
+              <strong>{newRequests}</strong> жаңы арыз
+            </button>
+          </li>
+        )}
       </ul>
 
       {storageFull && (
@@ -281,27 +337,25 @@ export function AdminPage() {
       )}
 
       <div className={styles.tabs} role="tablist" aria-label="Бөлүмдөр">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "news"}
-          className={tab === "news" ? styles.tabActive : styles.tab}
-          onClick={() => setTab("news")}
-        >
-          Жаңылыктар жана жарыялар
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "market"}
-          className={tab === "market" ? styles.tabActive : styles.tab}
-          onClick={() => setTab("market")}
-        >
-          Айыл базар
-        </button>
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.id}
+            className={tab === t.id ? styles.tabActive : styles.tab}
+            onClick={() => setTab(t.id)}
+          >
+            {t.label}
+            {t.id === "market" && pendingAds > 0 && <span className={styles.tabCount}>{pendingAds}</span>}
+            {t.id === "requests" && newRequests > 0 && (
+              <span className={styles.tabCount}>{newRequests}</span>
+            )}
+          </button>
+        ))}
       </div>
 
-      {tab === "news" ? (
+      {tab === "news" && (
         <section className={styles.panel} key="news">
           <div className={styles.panelHead}>
             <h2>Жаңылыктар</h2>
@@ -446,7 +500,9 @@ export function AdminPage() {
             </ul>
           )}
         </section>
-      ) : (
+      )}
+
+      {tab === "market" && (
         <section className={styles.panel} key="market">
           <div className={styles.panelHead}>
             <h2>Базардагы жарнамалар</h2>
@@ -460,6 +516,8 @@ export function AdminPage() {
               <span>{adOpen ? "Жабуу" : "Жарнама кошуу"}</span>
             </button>
           </div>
+
+          <ModerationQueue onFlash={setFlash} />
 
           {adOpen && (
             <form className={styles.form} onSubmit={handleAdSubmit} ref={adFormRef}>
@@ -569,20 +627,21 @@ export function AdminPage() {
             </form>
           )}
           <p className={styles.note}>
-            Жарнамаларды тургундар өздөрү берет. Алдамчы же эрежеге туура келбеген жарнаманы бул
-            жерден өчүрөсүз.
+            Тургундар берген жарнама адегенде текшерүү кезегине түшөт. Уруксат берсеңиз
+            базарга чыгат. Алдамчы же эрежеге туура келбеген жарнаманы четке кагыңыз.
           </p>
           {market.length === 0 ? (
             <p className={styles.empty}>Базарда жарнама жок.</p>
           ) : (
             <ul className={styles.list}>
-              {market.map((m) => (
+              {market.filter((m) => m.status !== "pending").map((m) => (
                 <li key={m.id} className={styles.row}>
                   <img src={m.image} alt="" className={styles.thumb} loading="lazy" />
                   <div className={styles.rowText}>
                     <span className={styles.rowTitle}>{m.title}</span>
                     <span className={styles.rowMeta}>
                       {m.price}, {VILLAGE_LABELS[m.village]}, {m.date}
+                      {m.views ? `, ${m.views} көрүү` : ""}
                       {m.phone ? `, ${m.phone}` : ""}
                     </span>
                   </div>
@@ -615,6 +674,17 @@ export function AdminPage() {
           )}
         </section>
       )}
+
+      <div key={`extra-${tab}`}>
+        {tab === "water" && <WaterAdmin onFlash={setFlash} />}
+        {tab === "outages" && <OutagesAdmin onFlash={setFlash} />}
+        {tab === "events" && <EventsAdmin onFlash={setFlash} />}
+        {tab === "lostFound" && <LostFoundAdmin onFlash={setFlash} />}
+        {tab === "services" && <ServicesAdmin onFlash={setFlash} />}
+        {tab === "requests" && <RequestsAdmin onFlash={setFlash} />}
+        {tab === "polls" && <PollsAdmin onFlash={setFlash} />}
+        {tab === "stats" && <StatsPanel />}
+      </div>
     </div>
   );
 }

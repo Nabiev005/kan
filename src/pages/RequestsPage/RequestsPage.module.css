@@ -1,0 +1,162 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.item {
+  padding: 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  animation: itemIn 0.35s ease-out both;
+}
+
+.item:nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.item:nth-child(3) {
+  animation-delay: 100ms;
+}
+
+.itemHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px 24px;
+  flex-wrap: wrap;
+}
+
+.mine {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--apricot-soft);
+  color: #7a4c08;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.title {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.desc {
+  margin: 12px 0 0;
+  max-width: 72ch;
+}
+
+.answer {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--r-control);
+  background: var(--juniper-soft);
+  color: var(--juniper-deep);
+}
+
+.answer svg {
+  flex: none;
+  margin-top: 4px;
+}
+
+/* Абалы: Жаңы → Каралууда → Аткарылды */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  min-width: 270px;
+}
+
+.step,
+.stepNow,
+.stepDone {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #9aa79f;
+}
+
+.step::before,
+.stepNow::before,
+.stepDone::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 50%;
+  width: 100%;
+  height: 3px;
+  background: var(--line);
+}
+
+.step:first-child::before,
+.stepNow:first-child::before,
+.stepDone:first-child::before {
+  display: none;
+}
+
+.stepDone::before,
+.stepNow::before {
+  background: var(--juniper);
+}
+
+.stepDot {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--line);
+}
+
+.stepDone .stepDot {
+  background: var(--juniper);
+  border-color: var(--juniper);
+}
+
+.stepNow .stepDot {
+  border-color: var(--apricot);
+  background: var(--apricot);
+  box-shadow: 0 0 0 4px var(--apricot-soft);
+}
+
+.stepNow,
+.stepDone {
+  color: var(--juniper-deep);
+  font-weight: 700;
+}
+
+.stepLabel {
+  white-space: nowrap;
+}
+
+@keyframes itemIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 560px) {
+  .item {
+    padding: 14px;
+  }
+
+  .steps {
+    min-width: 0;
+    width: 100%;
+  }
+}

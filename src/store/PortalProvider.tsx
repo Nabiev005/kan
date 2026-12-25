@@ -64,10 +64,33 @@ export function PortalProvider({ children }: { children: ReactNode }) {
     setIsAdmin(false);
   }, []);
 
+  const publicMarket = useMemo(
+    () => market.filter((m) => m.status !== "pending"),
+    [market]
+  );
+
+  // Бир сеанста бир нерсени бир гана жолу санайбыз
+  const countView = useCallback((kind: "news" | "market", id: string) => {
+    const key = `kan.seen.${kind}.${id}`;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    const bump = <T extends { id: string; views?: number }>(list: T[]) =>
+      list.map((x) => (x.id === id ? { ...x, views: (x.views ?? 0) + 1 } : x));
+    if (kind === "news") setNews(bump);
+    else setMarket(bump);
+  }, []);
+
   const value = useMemo<PortalState>(
     () => ({
       news,
       market,
+      publicMarket,
+      approveMarketItem: (id) =>
+        setMarket((prev) =>
+          prev.map((m) => (m.id === id ? { ...m, status: "approved" } : m))
+        ),
+      countNewsView: (id) => countView("news", id),
+      countMarketView: (id) => countView("market", id),
       selectedVillage,
       setSelectedVillage,
       addNews: (item) => setNews((prev) => [item, ...prev]),
@@ -91,7 +114,7 @@ export function PortalProvider({ children }: { children: ReactNode }) {
       login,
       logout,
     }),
-    [news, market, selectedVillage, storageFull, isAdmin, login, logout]
+    [news, market, publicMarket, countView, selectedVillage, storageFull, isAdmin, login, logout]
   );
 
   return <PortalContext.Provider value={value}>{children}</PortalContext.Provider>;

@@ -435,3 +435,282 @@
     display: none;
   }
 }
+
+/* ---------- Белгилер ---------- */
+.badgeNew,
+.badgeWork,
+.badgeDone,
+.badgeMuted,
+.badgePending {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+
+.badgeNew {
+  background: #fbe9e7;
+  color: var(--shyrdak);
+}
+
+.badgeWork,
+.badgePending {
+  background: var(--apricot-soft);
+  color: #7a4c08;
+}
+
+.badgeDone {
+  background: var(--juniper-soft);
+  color: var(--juniper);
+}
+
+.badgeMuted {
+  background: var(--leaf-bg);
+  color: var(--stone);
+}
+
+.hint {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--stone);
+}
+
+.summary button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--apricot);
+  text-underline-offset: 3px;
+}
+
+.summaryAlert {
+  border-color: var(--apricot) !important;
+  background: var(--apricot-soft) !important;
+  color: #5a3b0c !important;
+}
+
+/* ---------- Текшерүү кезеги ---------- */
+.queue {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: var(--r-control);
+  background: var(--apricot-soft);
+  border: 1px solid #f0d6a8;
+}
+
+.queueTitle {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  color: #5a3b0c;
+}
+
+.queue .list {
+  margin-top: 8px;
+}
+
+.queueRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px;
+  margin-top: 8px;
+  background: var(--white);
+  border-radius: var(--r-control);
+  animation: rowIn 0.35s ease-out both;
+}
+
+.queueImg {
+  flex: none;
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.queueDesc {
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.queueActions {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.approveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--juniper);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.approveBtn:hover {
+  background: var(--juniper-deep);
+}
+
+.queueEmpty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  color: var(--juniper);
+  font-weight: 600;
+}
+
+/* ---------- Статистика ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 18px 0 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  overflow: hidden;
+}
+
+.facts div {
+  padding: 14px 16px;
+  background: var(--white);
+}
+
+.facts dt {
+  font-size: 14px;
+  color: var(--stone);
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--juniper-deep);
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 32px;
+  margin-top: 24px;
+}
+
+.statTitle {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  font-size: 14px;
+}
+
+.barLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barValue {
+  color: var(--stone);
+  font-variant-numeric: tabular-nums;
+}
+
+.barTrack {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--leaf-bg);
+  overflow: hidden;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--juniper);
+  transform-origin: left;
+  animation: barGrow 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .queueRow {
+    flex-wrap: wrap;
+  }
+
+  .queueImg {
+    width: 72px;
+    height: 56px;
+  }
+
+  .queueActions {
+    flex-direction: row;
+    width: 100%;
+  }
+
+  .queueActions button {
+    flex: 1;
+    justify-content: center;
+    width: auto;
+    padding: 0 12px;
+  }
+
+  .queueActions button span {
+    display: inline;
+  }
+}
+
+.tabCount {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--shyrdak);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+}
